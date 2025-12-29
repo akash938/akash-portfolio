@@ -12,91 +12,48 @@ import Firebase from "@/assets/logos/firebase.svg";
 import Materialui from "@/assets/logos/materialui.svg";
 import Tailwindcss from "@/assets/logos/tailwindcss.svg";
 
-
 const cards = [
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: DartIcon,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: Typescript,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: Git,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: React,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: Flutter,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: Nextjs,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: Materialui,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: Tailwindcss,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "This UI looks clean and smooth.",
-    icon: Firebase,
-    name: "Akash",
-    title: "Frontend Developer",
-  },
-  {
-    quote: "GSAP animations feel premium.",
-    icon: C,
-    name: "Akash",
-    title: "UI Designer",
-  },
-  {
-    quote: "Next.js App Router is powerful.",
-    icon: Java,
-    name: "Akash",
-    title: "Full Stack Developer",
-  },
-  {
-    quote: "Infinite scrolling done right.",
-    icon: Javascript,
-    name: "akash",
-    title: "Frontend Developer ",
-  },
+  { quote: "This UI looks clean and smooth.", icon: DartIcon, name: "Dart", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: Typescript, name: "Typescript", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: Git, name: "Git", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: React, name: "React", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: Flutter, name: "Flutter", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: Nextjs, name: "Nextjs", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: Materialui, name: "Materialui", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: Tailwindcss, name: "Tailwindcss", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: Firebase, name: "Firebase", title: "Frontend Developer" },
+  { quote: "GSAP animations feel premium.", icon: C, name: "C", title: "UI Designer" },
+  { quote: "Next.js App Router is powerful.", icon: Java, name: "Java", title: "Full Stack Developer" },
+  { quote: "Infinite scrolling done right.", icon: Javascript, name: "Javascript", title: "Frontend Developer" },
 ];
 
 export default function InfinityCards() {
   return (
-    <main className="min-h-screen bg-black flex items-start justify-start p-10 mt-10">
-      <InfiniteMovingCards
-        items={cards}
-        direction="left"
-        speed="normal"
-        pauseOnHover
-      />
+    <main className="relative w-full h-[150px] overflow-hidden">
+
+       {/* Background Video
+      <video
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+      >
+        <source src="/videos/matrix.mp4" type="video/mp4" />
+      </video> */}
+
+      {/* Optional dark overlay */}
+      <div className="absolute inset-0  z-[1]" />
+
+      {/* Content */}
+      <div className="relative z-[2] flex items-center">
+        <InfiniteMovingCards
+          items={cards}
+          direction="left"
+          speed="normal"
+          pauseOnHover
+        />
+      </div>
     </main>
   );
 }

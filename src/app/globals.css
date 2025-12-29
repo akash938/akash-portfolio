@@ -1,6 +1,6 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
@@ -123,5 +123,37 @@
     @apply bg-background text-foreground;
   }
 }
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+@layer utilities {
+  .matrix-text {
+    font-family: 'Share Tech Mono', monospace;
+    letter-spacing: 0.05em; 
+}
+@layer utilities {
+  .dark .matrix-text {
+    color: #00ff00; /* matrix green */
+  }
+}
+}
+
+
+
 
 

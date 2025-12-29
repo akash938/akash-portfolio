@@ -10,7 +10,7 @@ const navItem = {
 
 export default function Navbar() {
   return (
-    <nav className="w-full h-16 bg-black flex items-center justify-evenly px-10">
+    <nav className="w-full bg-black flex items-center justify-evenly py-5 px-10">
       <div className="w-3/4 flex justify-between text-[1rem] font-medium">
         {['Home', 'About', 'Projects', 'Contact'].map((item) => (
           <motion.div
@@ -22,7 +22,7 @@ export default function Navbar() {
           >
             <Link
               href={`/${item === 'Home' ? '' : item.toLowerCase()}`}
-              className="text-white"
+              className="text-white matrix-text"
             >
               {item}
 

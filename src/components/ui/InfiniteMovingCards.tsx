@@ -44,10 +44,10 @@ export const InfiniteMovingCards = ({
   }, [direction, speed]);
 
   return (
-    <div className={cn("relative z-20 max-w-7xl overflow-hidden", className)}>
+    <div className={cn("relative z-20 max-w-7xl  overflow-hidden", className)}>
       <ul
         ref={scrollerRef}
-        className="flex w-max flex-nowrap gap-4 py-4"
+        className="flex w-max flex-nowrap  py-4"
         onMouseEnter={() => pauseOnHover && tl.current?.pause()}
         onMouseLeave={() => pauseOnHover && tl.current?.resume()}
       >
@@ -57,16 +57,14 @@ export const InfiniteMovingCards = ({
           return (
             <li
               key={idx}
-              className="w-[350px] shrink-0 rounded-2xl grid grid-cols-2 px-8 py-6 items-center"
+              className="w-[200px] shrink-0 rounded-2xl items-center justify-center gap-0 py-6"
             >
-              <div className="flex justify-center">
-                <Icon className="h-12 w-12 text-gray-300" />
-              </div>
+              <Icon className="h-18 w-18 text-gray-300 rounded-2xl flex justify-center" />
 
-              <div className="text-sm text-gray-300">
-                <div className="font-medium">{item.quote}</div>
-                <div className="font-medium">{item.name}</div>
-                <div className="opacity-70">{item.title}</div>
+              <div className="ml-0 text-sm text-gray-300 flex justify-center">
+                {/* <div className="font-medium">{item.quote}</div> */}
+                {/* <div className="font-medium">{item.name}</div> */}
+                {/* <div className="opacity-70">{item.title}</div> */}
               </div>
             </li>
           );
