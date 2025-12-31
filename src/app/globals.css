@@ -152,6 +152,12 @@
   }
 }
 }
+.text-outline-white {
+  color: transparent;
+  -webkit-text-stroke: 0.5px gray;
+  text-stroke: 0.5px gray;
+}
+
 
 
 

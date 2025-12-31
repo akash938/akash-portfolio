@@ -22,7 +22,7 @@ export default function Navbar() {
           >
             <Link
               href={`/${item === 'Home' ? '' : item.toLowerCase()}`}
-              className="text-white matrix-text"
+              className="text-white hover:text-green-500 matrix-text"
             >
               {item}
 

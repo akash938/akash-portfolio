@@ -4,6 +4,7 @@ import Home from "@/components/features/Home";
 import HogueSection from "@/components/features/HogueSection";
 import AboutPage from "@/components/features/AboutPage";
 import ServicesPage from "@/components/features/ServicesPage";
+import ContactPage from "@/components/features/ContactPage";
 
 export default function RootLayout({
   children,
@@ -21,6 +22,7 @@ export default function RootLayout({
         <HogueSection /> 
         <AboutPage />
         <ServicesPage />
+        <ContactPage/>
         
         {children}
       </body>

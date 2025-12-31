@@ -57,7 +57,7 @@ export const FloatingNav = ({
     className="
       flex w-full max-w-7xl items-center justify-between
       rounded-2xl border border-white/10
-      bg-green-900/20 px-8 py-3
+      bg-green-900/15 px-8 py-3
       backdrop-blur-md shadow-lg
     "
   >
@@ -67,7 +67,7 @@ export const FloatingNav = ({
     <a
       key={idx}
       href={item.link}
-      className="text-sm text-gray-300 hover:text-white matrix-text transition"
+      className="text-sm text-green-500 hover:text-green-700 matrix-text transition"
     >
       {item.name}
     </a>

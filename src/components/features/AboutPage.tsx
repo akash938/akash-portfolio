@@ -106,11 +106,11 @@ export default function AboutPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.55 }}
         >
-          {["Flutter", "React", "Firebase", "REST APIs", "UI/UX Design"].map(
+          {["Flutter", "React", "Firebase", "REST APIs", "UI/UX Design","Next"].map(
             (skill) => (
               <span
                 key={skill}
-                className="px-4 py-1 rounded-full bg-white/10 text-white text-xs sm:text-sm md:text-base"
+                className="px-4 py-1 rounded-full matrix-text bg-green-900/20 text-white text-xs sm:text-sm md:text-base"
               >
                 {skill}
               </span>
