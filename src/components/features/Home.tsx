@@ -47,8 +47,11 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="text-7xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[11rem] font-extrabold leading-none text-gray-300">
-                HI, I’M <span className="text-gray-300">AKASH</span>
+              <h1 className="cursor-hover text-6xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[11rem] font-extrabold leading-none text-gray-300">
+                HI, I’M{" "}
+                <span className="text-gray-300 mix-blend-difference">
+                  AKASH
+                </span>
               </h1>
             </motion.div>
           </div>
@@ -63,8 +66,9 @@ export default function Home() {
               className="text-center md:text-left"
             >
               <EncryptedText
-                text="FRONTEND DEVELOPER"
-                className="text-xl text-gray-300 tracking-widest matrix-text mb-3 block"
+  text="FRONTEND DEVELOPER"
+  className="text-xl cursor-hover text-gray-300 tracking-widest matrix-text mb-3 block"
+
                 encryptedClassName="matrix-text-scramble"
                 revealedClassName="matrix-text"
                 revealDelayMs={30}
@@ -112,9 +116,9 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex justify-center md:justify-start"
+              className="flex justify-center cursor-hover md:justify-start"
             >
-              <NoiseButtonSection />
+              <NoiseButtonSection text="CONTACT ME" />
             </motion.div>
           </div>
         </div>

@@ -1,6 +1,10 @@
 "use client";
 
-export default function NoiseButtonSection() {
+type NoiseButtonProps={
+  text:string
+}
+
+export default function NoiseButtonSection({text}:NoiseButtonProps) {
   return (
     <section className="relative w-full h-auto flex items-center justify-center">
       {/* Content on top */}
@@ -14,7 +18,7 @@ export default function NoiseButtonSection() {
 
           {/* Button content */}
           <span className="relative flex items-center gap-2 hover:cursor-pointer matrix-text">
-            CONTACT ME
+           {text}
             <span className="transition-transform transform group-hover:translate-x-1">
               →
             </span>

@@ -6,19 +6,17 @@ import CometCardStories from "@/components/CometCardStories";
 export default function HogueSection() {
   return (
     <section className="w-full bg-black py-16 md:py-24">
-      <div className="max-w-7xl mx-auto  flex flex-col gap-16">
-
-        {/* Infinite moving cards */}
-        <div className="w-full">
-          <InfinityCards />
-        </div>
-
-        {/* Comet cards */}
-        <div className="w-full">
-          <CometCardStories />
-        </div>
-
+      
+      {/* FULL WIDTH Infinite Moving Cards */}
+      <div className="w-screen overflow-hidden">
+        <InfinityCards />
       </div>
+
+      {/* Constrained content */}
+      <div className="max-w-7xl mx-auto flex flex-col gap-16 mt-16">
+        <CometCardStories />
+      </div>
+
     </section>
   );
 }

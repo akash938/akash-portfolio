@@ -20,6 +20,7 @@ const floatAnimation = {
   },
 };
 
+
 export default function AboutPage() {
   return (
     <main className="relative min-h-screen w-full bg-black overflow-hidden flex items-center justify-center">
@@ -58,7 +59,7 @@ export default function AboutPage() {
         className="relative z-10 w-full max-w-3xl px-4 sm:px-6 lg:px-8 text-center mx-auto"
       >
         <motion.h1
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-300"
+          className="cursor-hover text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-gray-300"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2 }}
@@ -119,12 +120,12 @@ export default function AboutPage() {
         </motion.div>
 
         <motion.div
-          className="mt-10"
+          className="mt-10 cursor-hover"
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.7 }}
         >
-          <NoiseButtonSection />
+          <NoiseButtonSection text='CONTACT ME' />
         </motion.div>
       </motion.section>
     </main>

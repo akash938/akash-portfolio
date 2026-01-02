@@ -29,9 +29,8 @@ const cards = [
 
 export default function InfinityCards() {
   return (
-    <main className="relative w-full h-[150px] overflow-hidden">
-
-       {/* Background Video
+    <main className="relative w-full h-[125px] overflow-hidden flex items-center justify-center">
+      {/* Background Video */}
       <video
         autoPlay
         muted
@@ -39,14 +38,14 @@ export default function InfinityCards() {
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src="/videos/matrix.mp4" type="video/mp4" />
-      </video> */}
+        <source src="/videos/coding.mp4" type="video/mp4" />
+      </video>
 
       {/* Optional dark overlay */}
-      <div className="absolute inset-0  z-[1]" />
+      <div className="absolute inset-0 z-[1] bg-black/40" />
 
       {/* Content */}
-      <div className="relative z-[2] flex items-center">
+      <div className="relative z-[2] w-full flex items-center justify-center">
         <InfiniteMovingCards
           items={cards}
           direction="left"

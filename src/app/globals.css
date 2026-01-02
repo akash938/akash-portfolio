@@ -158,6 +158,10 @@
   text-stroke: 0.5px gray;
 }
 
+* {
+  cursor: none;
+}
+
 
 
 
