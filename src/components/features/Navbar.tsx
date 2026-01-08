@@ -1,43 +1,93 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
 
 const navItem = {
   rest: { y: 0 },
   hover: { y: -3 },
 };
 
+const sections = [
+  { label: "Home", id: "home" },
+  { label: "About", id: "about" },
+  { label: "Projects", id: "projects" },
+  { label: "Contact", id: "contact" },
+];
+
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
+
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    el.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    setOpen(false);
+  };
+
   return (
-    <nav className="w-full bg-black flex items-center justify-evenly py-5 px-10">
-      <div className="w-3/4 flex justify-between text-[1rem] font-medium">
-        {['Home', 'About', 'Projects', 'Contact'].map((item) => (
+    <nav className="w-full bg-black flex items-center justify-evenly py-5 px-10 relative">
+      
+      {/* DESKTOP */}
+      <div className="hidden md:flex w-3/4 justify-between text-[1rem] font-medium">
+        {sections.map((item) => (
           <motion.div
-            key={item}
+            key={item.id}
             variants={navItem}
             initial="rest"
             whileHover="hover"
-            className="relative"
+            className="relative cursor-pointer"
+            onClick={() => scrollToSection(item.id)}
           >
-            <Link
-              href={`/${item === 'Home' ? '' : item.toLowerCase()}`}
-              className="text-white hover:text-green-500 matrix-text"
-            >
-              {item}
+            <span className="text-white hover:text-green-500 matrix-text">
+              {item.label}
+            </span>
 
-              {/* underline */}
-              <motion.span
-                className="absolute left-0 -bottom-1 h-[2px] w-full bg-white-500"
-                initial={{ scaleX: 0 }}
-                whileHover={{ scaleX: 2 }}
-                transition={{ duration: 0.3 }}
-                style={{ originX: 0 }}
-              />
-            </Link>
+            <motion.span
+              className="absolute left-0 -bottom-1 h-[2px] w-full bg-white"
+              initial={{ scaleX: 0 }}
+              whileHover={{ scaleX: 1 }}
+              transition={{ duration: 0.3 }}
+              style={{ originX: 0 }}
+            />
           </motion.div>
         ))}
       </div>
+
+      {/* HAMBURGER */}
+      <button
+        className="md:hidden absolute right-0 p-4 text-white text-2xl"
+        onClick={() => setOpen(!open)}
+      >
+        ☰
+      </button>
+
+      {/* Mobile Menu */}
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="absolute top-full left-0 w-full bg-black flex flex-col items-center gap-6 py-8 md:hidden z-50"
+          >
+            {sections.map((item) => (
+              <span
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className="text-lg text-white matrix-text hover:text-green-400 cursor-pointer"
+              >
+                {item.label}
+              </span>
+            ))}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

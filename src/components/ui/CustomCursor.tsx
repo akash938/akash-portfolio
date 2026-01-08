@@ -12,30 +12,36 @@ export default function CustomCursor() {
 
   // Sizes
   const DOT_SIZE = 4;
-  const RING_DIAMETER = 96; // w-24
+  const RING_DIAMETER = 96; 
   const RING_RADIUS = RING_DIAMETER / 2;
   const SECOND_RING_SCALE = 1.8;
 
   useEffect(() => {
-    const move = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-    };
+  // Follow the mouse position
+  const move = (e: MouseEvent) => {
+    setPos({ x: e.clientX, y: e.clientY });
+  };
 
-    const on = () => setHover(true);
-    const off = () => setHover(false);
+  //Watch the whole window for hovers
+  const handleOver = (e: MouseEvent) => {
+    const target = e.target as HTMLElement;
+    // Check if the item hovered has the class
+    if (target.closest(".cursor-hover")) {
+      setHover(true);
+    } else {
+      setHover(false);
+    }
+  };
 
-    window.addEventListener("mousemove", move);
+  // Listen globally
+  window.addEventListener("mousemove", move);
+  window.addEventListener("mouseover", handleOver);
 
-    document.querySelectorAll(".cursor-hover").forEach((el) => {
-      el.addEventListener("mouseenter", on);
-      el.addEventListener("mouseleave", off);
-    });
-
-    return () => {
-      window.removeEventListener("mousemove", move);
-    };
-  }, []);
-
+  return () => {
+    window.removeEventListener("mousemove", move);
+    window.removeEventListener("mouseover", handleOver);
+  };
+}, []); 
   return (
     <>
       {/* DOT */}
@@ -113,7 +119,7 @@ export default function CustomCursor() {
             exit={{ opacity: 0, scale: 0.5 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="w-24 h-24 border border-green-400 rounded-full" />
+            <div className="w-24 h-24 border border-green-500 rounded-full" />
           </motion.div>
         )}
       </AnimatePresence>

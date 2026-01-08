@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { gsap } from "gsap";
 import Navbar from "@/components/features/Navbar";
 import NoiseButtonSection from "@/components/NoiseButton";
@@ -35,10 +36,6 @@ export default function Home() {
     <>
       <main className="min-h-screen w-full bg-black text-white px-6">
         <div className="w-full max-w-7xl mx-auto">
-          <div className="top-0 left-0 w-full z-[9999] flex justify-center">
-            <Navbar />
-          </div>
-
           {/* Heading */}
           <div className="flex justify-center mt-5">
             <motion.div
@@ -47,10 +44,10 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="cursor-hover text-6xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[11rem] font-extrabold leading-none text-gray-300">
+              <h1 className="cursor-hover text-6xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-extrabold leading-none text-gray-300">
                 HI, I’M{" "}
                 <span className="text-gray-300 mix-blend-difference">
-                  AKASH
+                  AKASH<sup className="text-[0.7em] ml-0.5 font-sans">™</sup>
                 </span>
               </h1>
             </motion.div>
@@ -66,9 +63,8 @@ export default function Home() {
               className="text-center md:text-left"
             >
               <EncryptedText
-  text="FRONTEND DEVELOPER"
-  className="text-xl cursor-hover text-gray-300 tracking-widest matrix-text mb-3 block"
-
+                text="FRONTEND DEVELOPER"
+                className="text-xl cursor-hover text-gray-300 tracking-widest matrix-text mb-3 block"
                 encryptedClassName="matrix-text-scramble"
                 revealedClassName="matrix-text"
                 revealDelayMs={30}
@@ -116,9 +112,13 @@ export default function Home() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="flex justify-center cursor-hover md:justify-start"
             >
-              <NoiseButtonSection text="CONTACT ME" />
+              <Link
+                href="/contact"
+                className="flex justify-center cursor-hover md:justify-start"
+              >
+                <NoiseButtonSection text="CONTACT ME" />
+              </Link>
             </motion.div>
           </div>
         </div>

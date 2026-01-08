@@ -38,7 +38,7 @@ export default function InfinityCards() {
         playsInline
         className="absolute inset-0 w-full h-full object-cover"
       >
-        <source src="/videos/coding.mp4" type="video/mp4" />
+        <source src="/videos/glitch.mp4" type="video/mp4" />
       </video>
 
       {/* Optional dark overlay */}

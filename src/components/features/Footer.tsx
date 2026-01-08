@@ -28,7 +28,7 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row justify-between gap-10">
           
           {/* LEFT TITLE */}
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-outline-white">
+          <h2 className="text-4xl cursor-hover sm:text-5xl lg:text-6xl font-bold leading-tight text-outline-white">
             AKASH <br /> BR17
           </h2>
 
