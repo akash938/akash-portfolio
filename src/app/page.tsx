@@ -5,7 +5,7 @@ import HogueSection from "@/components/features/HogueSection";
 import AboutPage from "@/components/features/AboutPage";
 import ServicesPage from "@/components/features/ServicesPage";
 import ContactPage from "@/components/features/ContactPage";
-import ProjectStack from "@/components/features/ProjectPage";
+import ProjectPage from "@/components/features/ProjectPage";
 import CustomCursor from "@/components/ui/CustomCursor";
 import Navbar from "@/components/features/Navbar";
 
@@ -38,7 +38,7 @@ export default function RootLayout({
       </section>
 
       <section id="projects">
-        <ProjectStack />
+        <ProjectPage />
       </section>
 
       <section id="contact">
