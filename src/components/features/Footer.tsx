@@ -47,7 +47,7 @@ export default function Footer() {
                 LinkedIn
               </Link>
               <Link
-                href="https://www.instagram.com/"
+                href="https://www.instagram.com/akx.hxo?igsh=MTYwdHcza3k5ZWE5MA=="
                 className="block text-white hover:text-green-500"
               >
                 Instagram

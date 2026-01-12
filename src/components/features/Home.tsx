@@ -37,17 +37,18 @@ export default function Home() {
       <main className="min-h-screen w-full bg-black text-white px-6">
         <div className="w-full max-w-7xl mx-auto">
           {/* Heading */}
-          <div className="flex justify-center mt-5">
+          <div className="flex justify-center">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="cursor-hover text-6xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-extrabold leading-none text-gray-300">
+              <h1 className="cursor-hover text-6xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[11rem] font-extrabold leading-none text-gray-300">
                 HI, I’M{" "}
                 <span className="text-gray-300 mix-blend-difference">
-                  AKASH<sup className="text-[0.7em] ml-0.5 font-sans">™</sup>
+                  AKASH
+                  {/* <sup className="text-[0.7em] ml-0.5 font-sans">™</sup> */}
                 </span>
               </h1>
             </motion.div>

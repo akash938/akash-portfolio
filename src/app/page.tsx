@@ -15,39 +15,37 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body className=" bg-black">
-        {/* Navbar */}
-        <CustomCursor />
-        <div className="top-0 left-0 w-full z-[9999] flex justify-center">
-          <Navbar />
-        </div>
-        <div className="fixed top-0 left-0 w-full flex justify-center z-10">
-          <FloatingNavbar />
-        </div>
-        <section id="home">
-          <Home />
-        </section>
+    <>
+      {/* Navbar */}
+      <CustomCursor />
+      <div className="top-0 left-0 w-full z-[9999] flex justify-center">
+        <Navbar />
+      </div>
+      <div className="fixed top-0 left-0 w-full flex justify-center z-10">
+        <FloatingNavbar />
+      </div>
+      <section id="home">
+        <Home />
+      </section>
 
-        {/* <HogueSection /> */}
-        <section id="about">
-          <AboutPage />
-        </section>
+      {/* <HogueSection /> */}
+      <section id="about">
+        <AboutPage />
+      </section>
 
-        <section id="services">
-          <ServicesPage />
-        </section>
+      <section id="services">
+        <ServicesPage />
+      </section>
 
-        <section id="projects">
-          <ProjectStack />
-        </section>
+      <section id="projects">
+        <ProjectStack />
+      </section>
 
-        <section id="contact">
-          <ContactPage />
-        </section>
-        
-        {children}
-      </body>
-    </html>
+      <section id="contact">
+        <ContactPage />
+      </section>
+
+      {children}
+    </>
   );
 }

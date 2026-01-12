@@ -11,7 +11,7 @@ export async function POST(req: Request) {
     },
   });
 
-  await transporter.verify(); // 🔍 catches auth issues early
+  await transporter.verify(); // catches auth issues early
 
   await transporter.sendMail({
     from: `"Portfolio Contact" <akashnadukkandy918@gmail.com>`,

@@ -69,7 +69,7 @@ export default function ServicesPage() {
         </h1>
       </div>
 
-      <section className="space-y-14 max-w-5xl mx-auto">
+      <section className="space-y-14 max-w-5xl mx-auto mb-5">
         <Service
           number="01"
           title="Website Development"

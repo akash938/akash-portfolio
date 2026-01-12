@@ -10,9 +10,27 @@ import NoiseButtonSection from "@/components/NoiseButton";
 gsap.registerPlugin(ScrollTrigger);
 
 const projects = [
-  { id: "01", slug: "visualforge", title: "VisualForge", subtitle: "Amritha", image: "/images/projectAmruthaAyurvedhaCover.png" },
-  { id: "02", slug: "ecosphere", title: "EcoSphere", subtitle: "Bike Shop", image: "/images/BikeShopCover.png" },
-  { id: "03", slug: "aeronode", title: "AeroNode", subtitle: "Giffy", image: "/images/GiffyCover.png" },
+  {
+    id: "01",
+    slug: "visualforge",
+    title: "VisualForge",
+    subtitle: "Amritha",
+    image: "/images/projectAmruthaAyurvedhaCover.png",
+  },
+  {
+    id: "02",
+    slug: "ecosphere",
+    title: "EcoSphere",
+    subtitle: "Bike Shop",
+    image: "/images/BikeShopCover.png",
+  },
+  {
+    id: "03",
+    slug: "aeronode",
+    title: "AeroNode",
+    subtitle: "Giffy",
+    image: "/images/GiffyCover.png",
+  },
 ];
 
 export default function ProjectPage() {
@@ -24,56 +42,100 @@ export default function ProjectPage() {
       cardsRef.current.forEach((card, i) => {
         if (!card) return;
 
-        const header = card.querySelector(".project-header");
-        const title = card.querySelector(".project-title");
-        const imageContainer = card.querySelector(".image-container");
-        const image = card.querySelector(".project-image");
+        //SELECT INDIVIDUAL ELEMENTS
+        const innerCard = card.querySelector(".project-card-inner");
+        const idNumber = card.querySelector(".id-reveal");
+        const subtitle = card.querySelector(".subtitle-reveal");
+        const title = card.querySelector(".title-reveal");
+        const btn = card.querySelector(".btn-reveal");
 
-        
-        // This timeline handles the card shrinking/darkening as the NEXT card slides over it.
-        if (i < projects.length - 1) {
-          gsap.to(card, {
+        // ID Number Slides in from the left with a fade
+        gsap.fromTo(
+          idNumber,
+          { x: -50, opacity: 0 },
+          {
+            x: 0,
+            opacity: 1,
+            duration: 1.2,
+            ease: "power4.out",
             scrollTrigger: {
               trigger: card,
-              start: "top top", // Starts shrinking when it's fully sticky at the top
-              end: "bottom top", // Ends when the next card has fully covered it
+              start: "top 80%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Big Subtitle (Amritha, etc): Dramatic slide up and scale
+        gsap.fromTo(
+          subtitle,
+          { y: 120, opacity: 0, scale: 0.9 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 1.5,
+            delay: 0.1,
+            ease: "expo.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 75%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Project Title (VisualForge) fade up
+        gsap.fromTo(
+          title,
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 1,
+            delay: 0.4,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // Explore Button Scale in from zero
+        gsap.fromTo(
+          btn,
+          { scale: 0, opacity: 0 },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.8,
+            delay: 0.5,
+            ease: "back.out(1.7)",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 70%",
+              toggleActions: "play none none reverse",
+            },
+          }
+        );
+
+        // EXIT AND STACKING ANIMATION 
+        if (i < projects.length - 1) {
+          gsap.to(innerCard, {
+            scrollTrigger: {
+              trigger: card,
+              start: "top top",
+              end: "bottom top",
               scrub: true,
             },
-            // animate the inner container so the sticky wrapper stays pinned
-            scale: 0.9,
-            filter: "brightness(0.2)",
-            opacity: 0.5,
-            y: -20,
-            borderRadius: "6rem",
+            filter: "brightness(0.2) blur(4px)",
+            scale: 0.85,
+            y: -40,
+            transformOrigin: "top center",
             ease: "none",
           });
-        }
-
-      
-        // This timeline handles how elements inside the card behave when it first appears.
-        const entranceTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            start: "top bottom", 
-            end: "top top",
-            scrub: true,
-          }
-        });
-
-        switch (i) {
-          case 0:
-            // First card zoom out on entry
-            entranceTl.fromTo(image, { scale: 1.4 }, { scale: 1, ease: "none" });
-            break;
-          case 1:
-            // Project 2 and Slide title and image parallax
-            entranceTl.fromTo(title, { x: 150, opacity: 0 }, { x: 0, opacity: 1 }, 0);
-            entranceTl.fromTo(image, { scale: 1.2, xPercent: 15 }, { scale: 1, xPercent: 0 }, 0);
-            break;
-          case 2:
-            // Project 3 and Blur reveal and subtle lift
-            entranceTl.fromTo(title, { filter: "blur(15px)", y: 50 }, { filter: "blur(0px)", y: 0 }, 0);
-            break;
         }
       });
     }, containerRef);
@@ -83,6 +145,11 @@ export default function ProjectPage() {
 
   return (
     <section ref={containerRef} className="bg-black w-full relative">
+      <div className=" mt-14 relative z-20">
+        <h1 className="cursor-hover text-gray-300 text-[64px] md:text-[96px] font-extrabold tracking-tight text-center">
+          PROJECTS
+        </h1>
+      </div>
       {projects.map((project, i) => (
         <div
           key={project.id}
@@ -90,55 +157,67 @@ export default function ProjectPage() {
           className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden"
           style={{ zIndex: i + 1 }}
         >
-          {/* Card Content Wrapper */}
-          <div className="project-card-inner relative w-[95%] h-[90%] md:w-[92%] md:h-[85%] flex flex-col bg-[#050505] border border-white/10 rounded-[2.5rem] shadow-[0_-20px_60px_rgba(0,0,0,0.8)] overflow-hidden will-change-transform">
-            
-            {/* Project Header */}
-            <div className="project-header p-8 md:p-16 flex justify-between items-start relative z-20">
-              <div className="max-w-2xl">
-                <div className="flex items-center gap-4 mb-4">
-                  <span className="text-5xl md:text-7xl font-bold text-white tracking-tighter">
+          <div className="project-card-inner relative w-[94%] h-[85vh] md:w-[90%] md:h-[80vh] flex flex-col bg-[#0a0a0a] border border-white/10 rounded-[2.5rem] md:rounded-[2.5rem] shadow-[0_-30px_100px_rgba(0,0,0,1)] overflow-hidden">
+            {/* Background Image */}
+            <div className="absolute inset-0 z-0">
+              <Image
+                src={project.image}
+                alt={project.subtitle}
+                fill
+                className="object-cover opacity-50"
+                priority={i === 0}
+              />
+              <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-black/90" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,black_90%)]" />
+            </div>
+
+            {/* Content Layer */}
+            <div className="relative z-10 h-full p-8 md:p-20 flex flex-col justify-between">
+              <div className="flex justify-between items-start w-full">
+                <div className="flex items-center gap-4 md:gap-6">
+                  {/* ID Reveal */}
+                  <span className="id-reveal text-7xl md:text-8xl font-extrabold text-white/20 tracking-tighter block">
                     {project.id}
                   </span>
-                  <div className="h-[1px] w-16 bg-white/20" />
-                  <span className="text-neutral-500 uppercase tracking-[0.3em] text-[10px] md:text-xs">
-                    Featured Project
+                  <div className="h-[1px] w-12 md:w-24 bg-white/20" />
+                  <span className="text-neutral-500 uppercase tracking-[0.4em] text-[10px] md:text-xs font-black">
+                    Project Future
                   </span>
                 </div>
 
-                <h2 className="project-title cursor-hover text-5xl md:text-8xl font-bold text-white tracking-tight leading-[0.9] mb-4">
+                <div className="btn-reveal cursor-hover  hidden md:block">
+                  <Link href={`/projects/${project.slug}`}>
+                    <NoiseButtonSection text="EXPLORE" className='cursor-hover'/>
+                  </Link>
+                </div>
+              </div>
+
+              <div>
+                {/* Subtitle Reveal */}
+                <h2 className="subtitle-reveal cursor-hover text-6xl md:text-[10rem] font-bold text-gray-300 tracking-tighter leading-[0.8] mb-6 block">
                   {project.subtitle}
                 </h2>
-                <p className="text-neutral-400 text-lg uppercase tracking-widest font-medium">
-                  {project.title}
-                </p>
-              </div>
 
-              <div className="pt-4 cursor-hover">
-                <Link href={`/projects/${project.slug}`}>
-                  <NoiseButtonSection text="EXPLORE" />
-                </Link>
-              </div>
-            </div>
+                <div className="flex flex-col md:flex-row md:items-center gap-4">
+                  {/* Title Reveal */}
+                  <p className="title-reveal text-neutral-400 text-lg md:text-2xl uppercase tracking-[0.2em] font-light">
+                    {project.title}
+                  </p>
 
-            {/* Image Section */}
-            <div className="relative flex-1 px-6 pb-6 md:px-16 md:pb-16">
-              <div className="image-container relative w-full h-full rounded-[2rem] overflow-hidden bg-neutral-900 will-change-transform">
-                <Image
-                  src={project.image}
-                  alt={project.subtitle}
-                  fill
-                  className="project-image object-cover"
-                  priority={i === 0}
-                  sizes="95vw"
-                />
-                {/* Overlay for better text legibility */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-transparent opacity-60" />
+                  <div className="md:hidden mt-4">
+                    <Link href={`/projects/${project.slug}`}>
+                      <span className="px-6 py-3 border border-white/20 rounded-full text-xs uppercase tracking-widest text-white">
+                        Explore Project
+                      </span>
+                    </Link>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
       ))}
+      <div className="h-[20vh] bg-black" />
     </section>
   );
 }

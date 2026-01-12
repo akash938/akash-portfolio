@@ -7,7 +7,7 @@ import x from "@/assets/images/matrix_x.png";
 import heart from "@/assets/images/matrix_heart.png";
 import eye from "@/assets/images/matrix_eye.png";
 import cube from "@/assets/images/matrix_cubes.png";
-
+import Link from "next/link";
 import NoiseButtonSection from "@/components/NoiseButton";
 import { EncryptedText } from "@/components/ui/EncryptedText";
 
@@ -111,7 +111,7 @@ export default function AboutPage() {
             (skill) => (
               <span
                 key={skill}
-                className="px-4 py-1 rounded-full matrix-text bg-green-900/20 text-white text-xs sm:text-sm md:text-base"
+                className="px-4 py-1 rounded-full matrix-text cursor-hover bg-green-900/20 text-green-500 text-xs sm:text-sm md:text-base"
               >
                 {skill}
               </span>
@@ -125,7 +125,12 @@ export default function AboutPage() {
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: 0.7 }}
         >
-          <NoiseButtonSection text='CONTACT ME' />
+           <Link
+                href="/contact"
+                className="flex justify-center cursor-hover md:justify-start"
+              >
+                <NoiseButtonSection text="CONTACT ME" />
+              </Link>
         </motion.div>
       </motion.section>
     </main>

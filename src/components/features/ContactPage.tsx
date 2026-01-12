@@ -114,7 +114,7 @@ export default function ContactPage() {
     <>
       <main className="relative min-h-screen bg-white overflow-hidden flex items-center">
         {/* Gradient Blob */}
-        <div className="absolute -left-40 top-20 w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] lg:w-[420px] lg:h-[420px] bg-gradient-to-br from-green-900 to-green-500 rounded-full blur-3xl opacity-80" />
+        <div className="absolute -left-40 top-20 w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] lg:w-[420px] lg:h-[420px] bg-gradient-to-br from-green-500 to-green-500 rounded-full blur-3xl opacity-80" />
 
         {/* Content */}
         <motion.div
