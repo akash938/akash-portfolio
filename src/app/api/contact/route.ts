@@ -7,11 +7,9 @@ export async function POST(req: Request) {
     service: "gmail",
     auth: {
       user: "akashnadukkandy918@gmail.com",
-      pass: process.env.GMAIL_APP_PASSWORD,
+      pass: process.env.GMAIL_APP_PASSWORD!,
     },
   });
-
-  await transporter.verify(); // catches auth issues early
 
   await transporter.sendMail({
     from: `"Portfolio Contact" <akashnadukkandy918@gmail.com>`,
@@ -29,4 +27,3 @@ ${message}
 
   return Response.json({ success: true });
 }
-console.log("APP PASSWORD:", process.env.GMAIL_APP_PASSWORD);
