@@ -126,7 +126,7 @@ export default function AboutPage() {
           transition={{ delay: 0.7 }}
         >
            <Link
-                href="/contact"
+                href="#contact"
                 className="flex justify-center cursor-hover md:justify-start"
               >
                 <NoiseButtonSection text="CONTACT ME" />

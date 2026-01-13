@@ -115,7 +115,7 @@ export default function Home() {
               transition={{ duration: 0.6 }}
             >
               <Link
-                href="/contact"
+                href="#contact"
                 className="flex justify-center cursor-hover md:justify-start"
               >
                 <NoiseButtonSection text="CONTACT ME" />
