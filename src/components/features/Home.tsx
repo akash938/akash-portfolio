@@ -44,7 +44,13 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="cursor-hover text-6xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-[10rem] font-extrabold leading-none text-gray-300">
+              <h1 className="
+  cursor-hover
+  font-extrabold
+  leading-[0.9]
+  text-gray-300
+  text-[clamp(3rem,8vw,10rem)]
+">
                 HI, I’M{" "}
                 <span className="text-gray-300 mix-blend-difference">
                   AKASH
