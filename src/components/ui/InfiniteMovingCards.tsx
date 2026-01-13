@@ -8,7 +8,7 @@ type CardItem = {
   quote: string;
   name: string;
   title: string;
-  icon: string;
+  icon: React.ComponentType<{ className?: string }>;
 };
 
 export const InfiniteMovingCards = ({
@@ -28,20 +28,25 @@ export const InfiniteMovingCards = ({
   const tl = useRef<gsap.core.Tween | null>(null);
 
   useEffect(() => {
-    if (!scrollerRef.current) return;
+  if (!scrollerRef.current) return;
 
-    const duration = speed === "fast" ? 20 : speed === "normal" ? 40 : 80;
-    const totalWidth = scrollerRef.current.scrollWidth / 2;
+  const duration = speed === "fast" ? 20 : speed === "normal" ? 40 : 80;
+  const totalWidth = scrollerRef.current.scrollWidth / 2;
 
-    tl.current = gsap.to(scrollerRef.current, {
-      x: direction === "left" ? -totalWidth : totalWidth,
-      duration,
-      ease: "none",
-      repeat: -1,
-    });
+  tl.current = gsap.to(scrollerRef.current, {
+    x: direction === "left" ? -totalWidth : totalWidth,
+    duration,
+    ease: "none",
+    repeat: -1,
+  });
 
-    return () => tl.current?.kill();
-  }, [direction, speed]);
+  return () => {
+    if (tl.current) {
+      tl.current.kill();
+      tl.current = null;
+    }
+  };
+}, [direction, speed]);
 
   return (
     <div className={cn("relative z-20 max-w-7xl  overflow-hidden", className)}>
