@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  turbo: {},
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,
@@ -15,6 +14,7 @@ const nextConfig: NextConfig = {
         },
       ],
     });
+
     return config;
   },
 };
