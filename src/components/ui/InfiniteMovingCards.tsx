@@ -8,7 +8,7 @@ type CardItem = {
   quote: string;
   name: string;
   title: string;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: string;
 };
 
 export const InfiniteMovingCards = ({
