@@ -1,6 +1,6 @@
 "use client";
 
-import InfinityCards from "@/components/InfinityMovingSkills";
+// import InfinityCards from "@/components/InfinityMovingSkills";
 import CometCardStories from "@/components/CometCardStories";
 
 export default function HogueSection() {
@@ -9,7 +9,7 @@ export default function HogueSection() {
       
       {/* FULL WIDTH Infinite Moving Cards */}
       <div className="w-screen overflow-hidden">
-        <InfinityCards />
+        {/* <InfinityCards /> */}
       </div>
 
       {/* Constrained content */}
