@@ -188,10 +188,10 @@ export default function ProjectPage() {
                 </div>
 
                 <div className="btn-reveal cursor-hover  hidden md:block">
-                  <Link href={`/projects/${project.slug}`}>
+                  <Link href={`/projects/${project.slug}`} className='cursor-hover'>
                     <NoiseButtonSection
                       text="EXPLORE"
-                      className="cursor-hover"
+                      
                     />
                   </Link>
                 </div>
