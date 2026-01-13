@@ -44,7 +44,7 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="cursor-hover text-[4rem] sm:text-[4rem] md:text-[5rem] lg:text-[6rem] xl:text-[10rem] font-extrabold leading-none text-gray-300 whitespace-nowrap">
+              <h1 className="cursor-hover text-[4rem] sm:text-[4rem] md:text-[5rem] lg:text-[6rem] xl:text-[10rem] font-extrabold leading-none text-gray-300 whitespace-nowrap px-4 md:px-8 lg:px-16">
   HI, I’M{" "}
   <span className="text-gray-300 mix-blend-difference">
     AKASH
