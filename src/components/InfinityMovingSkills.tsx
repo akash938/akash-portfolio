@@ -1,31 +1,21 @@
 import { InfiniteMovingCards } from "@/components/ui/InfiniteMovingCards";
-import DartIcon from "@/assets/logos/dart.svg";
-import C from "@/assets/logos/c++.svg";
-import Java from "@/assets/logos/java.svg";
-import Javascript from "@/assets/logos/javascript.svg";
-import Typescript from "@/assets/logos/typescript.svg";
-import Git from "@/assets/logos/git.svg";
-import React from "@/assets/logos/react.svg";
-import Flutter from "@/assets/logos/flutter.svg";
-import Nextjs from "@/assets/logos/nextjs.svg";
-import Firebase from "@/assets/logos/firebase.svg";
-import Materialui from "@/assets/logos/materialui.svg";
-import Tailwindcss from "@/assets/logos/tailwindcss.svg";
+
 
 const cards = [
-  { quote: "This UI looks clean and smooth.", icon: DartIcon, name: "Dart", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: Typescript, name: "Typescript", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: Git, name: "Git", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: React, name: "React", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: Flutter, name: "Flutter", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: Nextjs, name: "Nextjs", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: Materialui, name: "Materialui", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: Tailwindcss, name: "Tailwindcss", title: "Frontend Developer" },
-  { quote: "This UI looks clean and smooth.", icon: Firebase, name: "Firebase", title: "Frontend Developer" },
-  { quote: "GSAP animations feel premium.", icon: C, name: "C", title: "UI Designer" },
-  { quote: "Next.js App Router is powerful.", icon: Java, name: "Java", title: "Full Stack Developer" },
-  { quote: "Infinite scrolling done right.", icon: Javascript, name: "Javascript", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/dart.svg", name: "Dart", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/typescript.svg", name: "Typescript", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/git.svg", name: "Git", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/react.svg", name: "React", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/flutter.svg", name: "Flutter", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/nextjs.svg", name: "Nextjs", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/materialui.svg", name: "Materialui", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/tailwindcss.svg", name: "Tailwindcss", title: "Frontend Developer" },
+  { quote: "This UI looks clean and smooth.", icon: "/logos/firebase.svg", name: "Firebase", title: "Frontend Developer" },
+  { quote: "GSAP animations feel premium.", icon: "/logos/cpp.svg", name: "C++", title: "UI Designer" },
+  { quote: "Next.js App Router is powerful.", icon: "/logos/java.svg", name: "Java", title: "Full Stack Developer" },
+  { quote: "Infinite scrolling done right.", icon: "/logos/javascript.svg", name: "Javascript", title: "Frontend Developer" },
 ];
+
 
 export default function InfinityCards() {
   return (
