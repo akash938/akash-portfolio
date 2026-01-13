@@ -72,17 +72,18 @@ export const FloatingNav = ({
           "
         >
           {/* Nav items */}
-          <div className="grid grid-flow-col auto-cols-max gap-x-4 sm:gap-x-6 md:gap-x-8 w-full text-center justify-between">
-            {navItems.map((item, idx) => (
-              <button
-                key={idx}
-                onClick={() => scrollToSection(item.link)}
-                className="text-sm text-green-500 hover:text-green-700 matrix-text transition"
-              >
-                {item.name}
-              </button>
-            ))}
-          </div>
+         <div className="flex w-full justify-between text-center">
+  {navItems.map((item, idx) => (
+    <button
+      key={idx}
+      onClick={() => scrollToSection(item.link)}
+      className="text-sm text-green-500 hover:text-green-700 matrix-text transition"
+    >
+      {item.name}
+    </button>
+  ))}
+</div>
+
         </div>
       </motion.div>
     </AnimatePresence>
