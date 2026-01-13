@@ -121,7 +121,7 @@ export default function ProjectPage() {
           }
         );
 
-        // EXIT AND STACKING ANIMATION 
+        // EXIT AND STACKING ANIMATION
         if (i < projects.length - 1) {
           gsap.to(innerCard, {
             scrollTrigger: {
@@ -153,7 +153,9 @@ export default function ProjectPage() {
       {projects.map((project, i) => (
         <div
           key={project.id}
-          ref={(el) => (cardsRef.current[i] = el)}
+          ref={(el) => {
+            cardsRef.current[i] = el;
+          }}
           className="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden"
           style={{ zIndex: i + 1 }}
         >
@@ -187,7 +189,10 @@ export default function ProjectPage() {
 
                 <div className="btn-reveal cursor-hover  hidden md:block">
                   <Link href={`/projects/${project.slug}`}>
-                    <NoiseButtonSection text="EXPLORE" className='cursor-hover'/>
+                    <NoiseButtonSection
+                      text="EXPLORE"
+                      className="cursor-hover"
+                    />
                   </Link>
                 </div>
               </div>
