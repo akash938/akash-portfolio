@@ -72,7 +72,7 @@ export const FloatingNav = ({
           "
         >
           {/* Nav items */}
-          <div className="grid grid-cols-4 p-3 w-full text-center">
+          <div className="grid grid-flow-col auto-cols-max gap-x-6 w-full text-center justify-center">
             {navItems.map((item, idx) => (
               <button
                 key={idx}
