@@ -71,7 +71,7 @@ export default function Footer() {
         </div>
 
         {/* ICONS */}
-        <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 mt-10">
+        <div className="flex items-center justify-start gap-4 sm:gap-6 md:gap-8 lg:gap-10 mt-10">
           {[x, heart, cube, eye, x].map((icon, i) => (
             <Image
               key={i}
