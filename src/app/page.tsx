@@ -1,7 +1,7 @@
 import "./globals.css";
 import FloatingNavbar from "@/components/FloatingNavbar";
 import Home from "@/components/features/Home";
-import HogueSection from "@/components/features/HogueSection";
+// import HogueSection from "@/components/features/HogueSection";
 import AboutPage from "@/components/features/AboutPage";
 import ServicesPage from "@/components/features/ServicesPage";
 import ContactPage from "@/components/features/ContactPage";
