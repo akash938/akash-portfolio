@@ -3,12 +3,13 @@
 import { cn } from "@/lib/utils";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import type { ComponentType } from "react";
 
 type CardItem = {
   quote: string;
   name: string;
   title: string;
-  icon: string;
+  icon: ComponentType<{ className?: string }>;
 };
 
 export const InfiniteMovingCards = ({
