@@ -1,13 +1,13 @@
 import "./globals.css";
-import FloatingNavbar from "@/components/FloatingNavbar";
-import Home from "@/components/features/Home";
-import HogueSection from "@/components/features/HogueSection";
-import AboutPage from "@/components/features/AboutPage";
-import ServicesPage from "@/components/features/ServicesPage";
-import ContactPage from "@/components/features/ContactPage";
-import ProjectPage from "@/components/features/ProjectPage";
+import FloatingNavbar from "@/components/FloatingNavbar"; // Verify if this is in 'ui' or 'features'
+import Home from "@/components/Features/Home"; 
+// import HogueSection from "@/components/Features/HogueSection";
+import AboutPage from "@/components/Features/AboutPage";
+import ServicesPage from "@/components/Features/ServicesPage";
+import ContactPage from "@/components/Features/ContactPage";
+import ProjectPage from "@/components/Features/ProjectPage";
 import CustomCursor from "@/components/ui/CustomCursor";
-import Navbar from "@/components/features/Navbar";
+import Navbar from "@/components/Features/Navbar";
 
 export default function RootLayout({
   children,
