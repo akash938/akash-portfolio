@@ -26,7 +26,6 @@ export default function Footer() {
       >
         {/* TOP CONTENT */}
         <div className="flex flex-col lg:flex-row justify-between gap-10">
-          
           {/* LEFT TITLE */}
           <h2 className="text-4xl cursor-hover sm:text-5xl lg:text-6xl font-bold leading-tight text-outline-white">
             AKASH <br /> BR17
@@ -34,12 +33,9 @@ export default function Footer() {
 
           {/* RIGHT CONTENT */}
           <div className="flex flex-col sm:flex-row gap-10">
-            
             {/* SOCIAL */}
             <div className="text-sm text-gray-300 space-y-2">
-              <h1 className="mb-4 text-white font-semibold text-xl">
-                SOCIAL
-              </h1>
+              <h1 className="mb-4 text-white font-semibold text-xl">SOCIAL</h1>
               <Link
                 href="https://www.linkedin.com/in/akashnadukkandy/"
                 className="block text-white hover:text-green-500"
@@ -62,9 +58,7 @@ export default function Footer() {
 
             {/* CONTACT */}
             <div className="text-sm text-gray-300 space-y-2">
-              <h1 className="mb-4 text-white font-semibold text-xl">
-                CONTACT
-              </h1>
+              <h1 className="mb-4 text-white font-semibold text-xl">CONTACT</h1>
               <p>akashnadukkandy918@gmail.com</p>
               <p>+91 8848785490</p>
               <p>
@@ -77,13 +71,13 @@ export default function Footer() {
         </div>
 
         {/* ICONS */}
-        <div className="flex flex-wrap items-center gap-6 mt-10">
-          {[x, heart, cube, eye, x,].map((icon, i) => (
+        <div className="flex items-center gap-6 mt-10 overflow-x-auto no-scrollbar">
+          {[x, heart, cube, eye, x].map((icon, i) => (
             <Image
               key={i}
               src={icon}
               alt=""
-              className="w-16 sm:w-20 lg:w-24 opacity-80 hover:opacity-100 transition"
+              className="w-16 sm:w-20 lg:w-24 flex-shrink-0 opacity-80 hover:opacity-100 transition"
             />
           ))}
         </div>
