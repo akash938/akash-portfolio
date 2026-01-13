@@ -29,31 +29,29 @@ export const InfiniteMovingCards = ({
   const tl = useRef<gsap.core.Tween | null>(null);
 
   useEffect(() => {
-  if (!scrollerRef.current) return;
+    if (!scrollerRef.current) return;
 
-  const duration = speed === "fast" ? 20 : speed === "normal" ? 40 : 80;
-  const totalWidth = scrollerRef.current.scrollWidth / 2;
+    const duration = speed === "fast" ? 20 : speed === "normal" ? 40 : 80;
+    const totalWidth = scrollerRef.current.scrollWidth / 2;
 
-  tl.current = gsap.to(scrollerRef.current, {
-    x: direction === "left" ? -totalWidth : totalWidth,
-    duration,
-    ease: "none",
-    repeat: -1,
-  });
+    tl.current = gsap.to(scrollerRef.current, {
+      x: direction === "left" ? -totalWidth : totalWidth,
+      duration,
+      ease: "none",
+      repeat: -1,
+    });
 
-  return () => {
-    if (tl.current) {
-      tl.current.kill();
+    return () => {
+      tl.current?.kill();
       tl.current = null;
-    }
-  };
-}, [direction, speed]);
+    };
+  }, [direction, speed, items]);
 
   return (
-    <div className={cn("relative z-20 max-w-7xl  overflow-hidden", className)}>
+    <div className={cn("relative z-20 max-w-7xl overflow-hidden", className)}>
       <ul
         ref={scrollerRef}
-        className="flex w-max flex-nowrap  py-4"
+        className="flex w-max flex-nowrap py-4"
         onMouseEnter={() => pauseOnHover && tl.current?.pause()}
         onMouseLeave={() => pauseOnHover && tl.current?.resume()}
       >
@@ -63,15 +61,9 @@ export const InfiniteMovingCards = ({
           return (
             <li
               key={idx}
-              className="w-[200px] shrink-0 rounded-2xl items-center justify-center gap-0 py-6"
+              className="w-[200px] shrink-0 rounded-2xl py-6 flex justify-center"
             >
-              <Icon className="h-18 w-18 text-gray-300 rounded-2xl flex justify-center" />
-
-              <div className="ml-0 text-sm text-gray-300 flex justify-center">
-                {/* <div className="font-medium">{item.quote}</div> */}
-                {/* <div className="font-medium">{item.name}</div> */}
-                {/* <div className="opacity-70">{item.title}</div> */}
-              </div>
+              <Icon className="h-16 w-16 text-gray-300" />
             </li>
           );
         })}
