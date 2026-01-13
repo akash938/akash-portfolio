@@ -44,19 +44,13 @@ export default function Home() {
               transition={{ duration: 0.6 }}
               className="text-center"
             >
-              <h1 className="
-  cursor-hover
-  font-extrabold
-  leading-[0.9]
-  text-gray-300
-  text-[clamp(3rem,8vw,10rem)]
-">
-                HI, I’M{" "}
-                <span className="text-gray-300 mix-blend-difference">
-                  AKASH
-                  {/* <sup className="text-[0.7em] ml-0.5 font-sans">™</sup> */}
-                </span>
-              </h1>
+              <h1 className="cursor-hover text-[4rem] sm:text-[4rem] md:text-[5rem] lg:text-[6rem] xl:text-[10rem] font-extrabold leading-none text-gray-300 whitespace-nowrap">
+  HI, I’M{" "}
+  <span className="text-gray-300 mix-blend-difference">
+    AKASH
+  </span>
+</h1>
+
             </motion.div>
           </div>
 
