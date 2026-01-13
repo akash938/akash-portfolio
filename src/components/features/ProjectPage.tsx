@@ -145,7 +145,7 @@ export default function ProjectPage() {
 
   return (
     <section ref={containerRef} className="bg-black w-full relative">
-      <div className=" mt-14 relative z-20">
+      <div className=" relative z-20">
         <h1 className="cursor-hover text-gray-300 text-[64px] md:text-[96px] font-extrabold tracking-tight text-center">
           PROJECTS
         </h1>
