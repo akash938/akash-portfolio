@@ -71,13 +71,17 @@ export default function Footer() {
         </div>
 
         {/* ICONS */}
-        <div className="flex items-center gap-6 mt-10 overflow-x-auto no-scrollbar">
+        <div className="flex items-center justify-center gap-4 sm:gap-6 md:gap-8 lg:gap-10 mt-10">
           {[x, heart, cube, eye, x].map((icon, i) => (
             <Image
               key={i}
               src={icon}
               alt=""
-              className="w-16 sm:w-20 lg:w-24 flex-shrink-0 opacity-80 hover:opacity-100 transition"
+              className="
+        w-10 sm:w-12 md:w-16 lg:w-20
+        opacity-80 hover:opacity-100
+        transition
+      "
             />
           ))}
         </div>
