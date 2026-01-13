@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion,easeInOut } from "framer-motion";
 
 import x from "@/assets/images/matrix_x.png";
 import heart from "@/assets/images/matrix_heart.png";
@@ -15,7 +15,7 @@ const floatAnimation = {
   animate: { y: [0, -15, 0] },
   transition: {
     duration: 6,
-    ease: "easeInOut",
+    ease: easeInOut,
     repeat: Infinity,
   },
 };
