@@ -72,12 +72,12 @@ export const FloatingNav = ({
           "
         >
           {/* Nav items */}
-          <div className="grid grid-cols-4 p-3 w-full text-center">
+          <div className="grid grid-flow-col py-2 auto-cols-max gap-x-56 w-full text-center justify-center">
             {navItems.map((item, idx) => (
               <button
                 key={idx}
                 onClick={() => scrollToSection(item.link)}
-                className="text-sm text-green-500 hover:text-green-700 matrix-text transition"
+                className="text-sm text-green-500 hover:text-green-700 matrix-text transition px-2"
               >
                 {item.name}
               </button>
