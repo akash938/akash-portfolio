@@ -56,7 +56,7 @@ export default function Home() {
           </div>
 
           {/* 3 Column Section */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-24 ">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-12 md:mt-24 lg:mt-36 ml-4 md:ml-12">
             {/* Left */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
