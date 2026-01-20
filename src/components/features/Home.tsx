@@ -116,7 +116,7 @@ export default function Home() {
             >
               <Link
                 href="#contact"
-                className="flex justify-center cursor-hover md:justify-start"
+                className="flex justify-center cursor-hover mt-8 md:mt-0"
               >
                 <NoiseButtonSection text="CONTACT ME" />
               </Link>
