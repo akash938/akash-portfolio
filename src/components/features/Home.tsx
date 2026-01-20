@@ -45,10 +45,8 @@ export default function Home() {
               className="text-center"
             >
               <h1
-                className="cursor-hover text-[clamp(3rem,12vw,14rem)] font-extrabold leading-none text-gray-300
-  px-6 sm:px-8 md:px-12 lg:px-16 xl:px-24
-  whitespace-nowrap
-"
+                className="cursor-hover text-[clamp(3rem,12vw,14rem)] font-extrabold leading-none text-gray-300 
+                px-6 sm:px-8 md:px-12 lg:px-16 xl:px-24 whitespace-nowrap"
               >
                 HI, I’M <span className="mix-blend-difference">AKASH</span>
               </h1>
@@ -56,7 +54,7 @@ export default function Home() {
           </div>
 
           {/* 3 Column Section */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 mt-12 md:mt-24 lg:mt-36 ml-4 md:ml-12">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 mt-8 md:mt-24 lg:mt-36 px-4">
             {/* Left */}
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -88,7 +86,7 @@ export default function Home() {
               initial={{ opacity: 0, scale: 0.6 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="flex justify-center"
+              className="flex justify-center items-center"
             >
               <motion.div
                 animate={{ scale: [1, 1.05, 1] }}
@@ -97,13 +95,14 @@ export default function Home() {
                   repeat: Infinity,
                   ease: "easeInOut",
                 }}
+                className="w-48 h-48 sm:w-64 sm:h-64 md:w-full md:h-full max-w-[350px] aspect-square"
               >
                 <Image
                   src="/white_face.png"
                   alt="Avatar"
-                  width={900}
-                  height={900}
-                  className="rounded-full"
+                  width={400}
+                  height={400}
+                  className="rounded-full w-full h-full object-cover"
                   priority
                 />
               </motion.div>
