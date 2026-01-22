@@ -37,7 +37,7 @@ export default function Home() {
       <main className="min-h-screen w-full bg-black text-white px-6">
         <div className="w-full max-w-7xl mx-auto">
           {/* Heading */}
-          <div className="flex justify-center">
+          <div className="flex justify-center pt-5">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
