@@ -59,7 +59,7 @@ export default function Footer() {
             {/* CONTACT */}
             <div className="text-sm text-gray-300 space-y-2">
               <h1 className="mb-4 text-white font-semibold text-xl">CONTACT</h1>
-              <p>akashnadukkandy918@gmail.com</p>
+              <p>akashnadukandy@gmail.com</p>
               <p>+91 8848785490</p>
               <p>
                 Chonamkandy, Kottamparamba <br />

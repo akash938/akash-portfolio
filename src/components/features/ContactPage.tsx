@@ -135,7 +135,7 @@ export default function ContactPage() {
             </h1>
 
             <p className="mt-6 cursor-hover text-gray-500 text-xl underline 2xl:text-base">
-              akashnadukkandy918@gmail.com
+              akashnadukandy@gmail.com
             </p>
           </div>
 
