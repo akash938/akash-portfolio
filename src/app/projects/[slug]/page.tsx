@@ -6,6 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { EncryptedText } from "@/components/ui/EncryptedText";
 import { CASE_STUDIES } from "@/data/portfolioData";
 
 export default function ProjectDetailPage() {
@@ -29,9 +30,8 @@ export default function ProjectDetailPage() {
   }
 
   return (
-    <main className="min-h-screen w-full bg-black text-[#f5f5f7] pt-28 pb-24">
-      <div className="mx-auto max-w-[1280px] px-6 sm:px-12 space-y-14">
-        {/* Back Link */}
+    <main className="min-h-screen w-full bg-black text-[#f5f5f7] pt-24 sm:pt-28 pb-20 sm:pb-24">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 space-y-10 sm:space-y-14">
         <div>
           <Link
             href="/projects"
@@ -42,7 +42,6 @@ export default function ProjectDetailPage() {
           </Link>
         </div>
 
-        {/* Editorial Case Study Header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
@@ -50,16 +49,18 @@ export default function ProjectDetailPage() {
           className="space-y-6"
         >
           <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#7d94ff]">
-            <span>Case Study {project.id}</span>
-            <span>·</span>
-            <span>{project.year}</span>
-            <span>·</span>
-            <span>{project.client}</span>
+            <EncryptedText
+              text={`Case Study ${project.id} · ${project.year} · ${project.client}`}
+              encryptedClassName="text-[#1d4dff] font-mono"
+            />
           </div>
 
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <h1 className="text-[clamp(2.8rem,7.2vw,6.5rem)] font-extrabold tracking-[-0.045em] leading-[0.94] text-white">
-              {project.title}
+            <h1 className="text-[clamp(2.6rem,7.2vw,6.5rem)] font-extrabold tracking-[-0.045em] leading-[0.94] text-white">
+              <EncryptedText
+                text={project.title}
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
             </h1>
 
             {project.externalUrl ? (
@@ -75,14 +76,13 @@ export default function ProjectDetailPage() {
             ) : null}
           </div>
 
-          {/* Deliverables & Tech Stack Pills */}
           <div className="flex flex-wrap gap-2 pt-2">
             {project.deliverables.map((d) => (
               <span
                 key={d}
                 className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-white"
               >
-                {d}
+                <EncryptedText text={d} encryptedClassName="text-[#1d4dff] font-mono" />
               </span>
             ))}
             {project.stack.map((s) => (
@@ -90,18 +90,17 @@ export default function ProjectDetailPage() {
                 key={s}
                 className="rounded-full border border-white/10 bg-[#101014] px-4 py-1.5 text-xs text-[#9a9aa4]"
               >
-                {s}
+                <EncryptedText text={s} encryptedClassName="text-[#1d4dff] font-mono" />
               </span>
             ))}
           </div>
         </motion.div>
 
-        {/* Hero Cover Showcase Board */}
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.85, delay: 0.1 }}
-          className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-white/12 bg-[#0c0c10]"
+          className="relative aspect-[16/9] w-full overflow-hidden rounded-3xl sm:rounded-[2rem] border border-white/12 bg-[#0c0c10]"
         >
           <Image
             src={project.coverImage}
@@ -113,24 +112,34 @@ export default function ProjectDetailPage() {
           />
         </motion.div>
 
-        {/* Overview Narrative */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 py-6 border-y border-white/10">
           <div className="md:col-span-4 text-sm font-medium text-[#8a8a93]">
-            <span className="text-[#2997ff]">→</span> Architecture &amp; Story
+            <span className="text-[#1d4dff]">→</span>{" "}
+            <EncryptedText
+              text="Architecture & Story"
+              encryptedClassName="text-[#1d4dff] font-mono"
+            />
           </div>
           <div className="md:col-span-8 space-y-5 text-base sm:text-lg text-[#cfcfd6] leading-relaxed">
             {project.description.map((para, i) => (
-              <p key={i}>{para}</p>
+              <p key={i}>
+                <EncryptedText
+                  text={para}
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
+              </p>
             ))}
           </div>
         </div>
 
-        {/* Stacked Mobile / Interface Presentation Boards */}
         <div className="space-y-6">
           <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8a93]">
-            Interface Screens ({project.screens.length})
+            <EncryptedText
+              text={`Interface Screens (${project.screens.length})`}
+              encryptedClassName="text-[#1d4dff] font-mono"
+            />
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
             {project.screens.map((src, idx) => (
               <motion.div
                 key={idx}
@@ -138,7 +147,7 @@ export default function ProjectDetailPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: idx * 0.06 }}
-                className="relative aspect-[9/19] overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#0c0c10]"
+                className="relative aspect-[9/19] overflow-hidden rounded-2xl sm:rounded-[1.75rem] border border-white/12 bg-[#0c0c10]"
               >
                 <Image
                   src={src}

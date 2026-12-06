@@ -18,13 +18,14 @@ export default function PearlPreloader({
     if (prefersReducedMotion) {
       const t = setTimeout(() => {
         setVisible(false);
+        window.dispatchEvent(new Event("pearl-preloader-done"));
         onComplete?.();
       }, 50);
       return () => clearTimeout(t);
     }
 
     const start = performance.now();
-    const duration = 1350;
+    const duration = 1150;
     let raf: number;
 
     const tick = (now: number) => {
@@ -38,8 +39,9 @@ export default function PearlPreloader({
       } else {
         setTimeout(() => {
           setVisible(false);
+          window.dispatchEvent(new Event("pearl-preloader-done"));
           onComplete?.();
-        }, 220);
+        }, 160);
       }
     };
 
@@ -51,6 +53,7 @@ export default function PearlPreloader({
     <AnimatePresence>
       {visible ? (
         <motion.div
+          id="pearl-preloader"
           key="pearl-preloader"
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, scale: 1.03 }}

@@ -5,6 +5,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Copy, FileText, Printer, X } from "lucide-react";
 import appleLogo from "@/assets/logos/apple.svg";
+import { EncryptedText } from "@/components/ui/EncryptedText";
 import { PROFILE, RESUME_EXPERIENCE, RESUME_SPECS } from "@/data/portfolioData";
 
 export default function PearlAppleResume() {
@@ -40,14 +41,22 @@ export default function PearlAppleResume() {
                 height={13}
                 className="h-3.5 w-3.5 brightness-0 invert"
               />
-              <span>Apple-Standard Curriculum Vitae</span>
+              <EncryptedText
+                text="Apple-Standard Curriculum Vitae"
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
             </div>
 
             <h2 className="text-[clamp(2.8rem,6.5vw,5.6rem)] font-extrabold tracking-[-0.045em] leading-[0.96] text-white">
-              Resume &amp;{" "}
-              <em className="serif-italic font-normal text-[#dfe3f0]">
-                Specs.
-              </em>
+              <EncryptedText
+                text="Resume & "
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
+              <EncryptedText
+                text="Specs."
+                className="serif-italic font-normal text-[#dfe3f0]"
+                encryptedClassName="text-[#1d4dff] font-mono not-italic"
+              />
             </h2>
           </div>
 
@@ -92,20 +101,34 @@ export default function PearlAppleResume() {
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="text-xs font-semibold tracking-[0.18em] uppercase text-[#7d94ff]">
-                    {exp.period}
+                    <EncryptedText
+                      text={exp.period}
+                      encryptedClassName="text-[#1d4dff] font-mono"
+                    />
                   </span>
-                  <span className="text-xs text-[#8a8a93]">{exp.company}</span>
+                  <span className="text-xs text-[#8a8a93]">
+                    <EncryptedText
+                      text={exp.company}
+                      encryptedClassName="text-[#1d4dff] font-mono"
+                    />
+                  </span>
                 </div>
 
                 <h3 className="text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-white">
-                  {exp.role}
+                  <EncryptedText
+                    text={exp.role}
+                    encryptedClassName="text-[#1d4dff] font-mono"
+                  />
                 </h3>
 
                 <ul className="space-y-2.5 text-sm text-[#c7c7d1] leading-relaxed">
                   {exp.bullets.map((b, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-white/70" />
-                      <span>{b}</span>
+                      <EncryptedText
+                        text={b}
+                        encryptedClassName="text-[#1d4dff] font-mono"
+                      />
                     </li>
                   ))}
                 </ul>
@@ -129,7 +152,7 @@ export default function PearlAppleResume() {
                 {RESUME_SPECS.map((spec) => (
                   <div key={spec.label} className="py-5 space-y-2.5">
                     <div className="text-xs font-semibold uppercase tracking-[0.16em] text-[#8a8a93]">
-                      {spec.label}
+                      <EncryptedText text={spec.label} revealDelayMs={45} />
                     </div>
                     <div className="flex flex-wrap gap-2">
                       {spec.values.map((v) => (
@@ -137,7 +160,7 @@ export default function PearlAppleResume() {
                           key={v}
                           className="rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1 text-xs font-medium text-[#f5f5f7]"
                         >
-                          {v}
+                          <EncryptedText text={v} revealDelayMs={45} />
                         </span>
                       ))}
                     </div>

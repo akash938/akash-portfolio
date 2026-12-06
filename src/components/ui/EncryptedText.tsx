@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import React, { useEffect, useRef } from "react";
+import { useInView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type EncryptedTextProps = {
@@ -14,85 +14,153 @@ type EncryptedTextProps = {
   revealedClassName?: string;
 };
 
-const DEFAULT_CHARSET =
-  "100000011011111001011010010011011101100010111111101101010010000010111010001010010101101101010010";
+const DEFAULT_CHARSET = "01011001010011010110100101100101";
 
-const randomChar = (charset: string) =>
-  charset[Math.floor(Math.random() * charset.length)];
+const buildScrambledTail = (
+  text: string,
+  fromIndex: number,
+  maxScrambleWindow: number,
+  charset: string
+) => {
+  const end = Math.min(text.length, fromIndex + maxScrambleWindow);
+  let out = "";
+  for (let i = fromIndex; i < end; i++) {
+    const ch = text[i];
+    if (ch === " " || ch === "\n") {
+      out += ch;
+    } else {
+      out += charset[(Math.random() * charset.length) | 0];
+    }
+  }
+  return out;
+};
 
 export const EncryptedText: React.FC<EncryptedTextProps> = ({
   text,
   className,
-  revealDelayMs = 50,
-  flipDelayMs = 40,
+  revealDelayMs = 24,
+  flipDelayMs = 36,
   charset = DEFAULT_CHARSET,
-  encryptedClassName,
+  encryptedClassName = "text-[#1d4dff]",
   revealedClassName,
 }) => {
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const isInView = useInView(ref, { once: true });
+  const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLSpanElement | null>(null);
+  const revealedRef = useRef<HTMLSpanElement | null>(null);
+  const encryptedRef = useRef<HTMLSpanElement | null>(null);
+  const hasPlayedRef = useRef(false);
 
-  const [revealCount, setRevealCount] = useState(0);
-
-  const scrambleRef = useRef<string[]>([]);
-  const rafRef = useRef<number | null>(null);
-  const startTimeRef = useRef(0);
-  const lastFlipRef = useRef(0);
+  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
 
   useEffect(() => {
-    if (!isInView || !text) return;
+    if (!text || !isInView || hasPlayedRef.current) return;
 
-    scrambleRef.current = text
-      .split("")
-      .map((c) => (c === " " ? " " : randomChar(charset)));
+    const revEl = revealedRef.current;
+    const encEl = encryptedRef.current;
+    if (!revEl || !encEl) return;
 
-    startTimeRef.current = performance.now();
-    lastFlipRef.current = startTimeRef.current;
-    setRevealCount(0);
+    if (prefersReducedMotion) {
+      revEl.style.opacity = "1";
+      revEl.textContent = text;
+      encEl.textContent = "";
+      hasPlayedRef.current = true;
+      return;
+    }
 
-    const animate = (now: number) => {
-      const elapsed = now - startTimeRef.current;
-      const reveal = Math.min(text.length, Math.floor(elapsed / revealDelayMs));
+    let rafId = 0;
+    let cancelled = false;
 
-      setRevealCount(reveal);
+    const startAnimation = () => {
+      if (cancelled || hasPlayedRef.current) return;
+      hasPlayedRef.current = true;
+      revEl.style.opacity = "1";
 
-      if (reveal < text.length) {
-        if (now - lastFlipRef.current >= flipDelayMs) {
-          scrambleRef.current = scrambleRef.current.map((c, i) =>
-            i < reveal || text[i] === " " ? text[i] : randomChar(charset)
-          );
-          lastFlipRef.current = now;
+      // Fast, silky duration (520ms–820ms) with smooth ease-out progression
+      const totalDurationMs = Math.max(
+        520,
+        Math.min(820, text.length * revealDelayMs)
+      );
+      // Only scramble a crisp leading wave (up to 14 chars) so long paragraphs never reflow or stutter
+      const waveWindow = text.length <= 24 ? text.length : 14;
+      const startTime = performance.now();
+      let lastFlip = 0;
+      let lastReveal = -1;
+
+      const tick = (now: number) => {
+        if (cancelled) return;
+        const t = Math.min(1, (now - startTime) / totalDurationMs);
+        // Smooth ease-out-quad curve
+        const eased = 1 - (1 - t) * (1 - t);
+        const reveal = Math.floor(eased * text.length);
+
+        if (reveal >= text.length) {
+          revEl.textContent = text;
+          encEl.textContent = "";
+          return;
         }
 
-        rafRef.current = requestAnimationFrame(animate);
-      }
+        const shouldFlip = now - lastFlip >= flipDelayMs;
+        if (reveal !== lastReveal || shouldFlip) {
+          revEl.textContent = text.slice(0, reveal);
+          encEl.textContent = buildScrambledTail(
+            text,
+            reveal,
+            waveWindow,
+            charset
+          );
+          lastReveal = reveal;
+          if (shouldFlip) lastFlip = now;
+        }
+
+        rafId = requestAnimationFrame(tick);
+      };
+
+      rafId = requestAnimationFrame(tick);
     };
 
-    rafRef.current = requestAnimationFrame(animate);
+    // If initial preloader is still covering the screen, wait for its single event (zero polling!)
+    if (document.getElementById("pearl-preloader")) {
+      const onPreloaderDone = () => startAnimation();
+      window.addEventListener("pearl-preloader-done", onPreloaderDone, {
+        once: true,
+      });
+      return () => {
+        cancelled = true;
+        window.removeEventListener("pearl-preloader-done", onPreloaderDone);
+        if (rafId) cancelAnimationFrame(rafId);
+      };
+    }
+
+    startAnimation();
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      cancelled = true;
+      if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [isInView, text, revealDelayMs, flipDelayMs, charset]);
+  }, [isInView, text, revealDelayMs, flipDelayMs, charset, prefersReducedMotion]);
 
   if (!text) return null;
 
-  return (
-    <motion.span ref={ref} className={cn(className)} aria-label={text}>
-      {text.split("").map((char, i) => {
-        const revealed = i < revealCount;
-        const scrambled = scrambleRef.current[i] ?? char;
-        const display = revealed ? char : scrambled;
+  // Strip font-mono from caller overrides so glyph widths stay matched and never cause line-wrap jitter
+  const smoothEncryptedClass = cn(
+    "text-[#1d4dff] tabular-nums",
+    encryptedClassName?.replace(/\bfont-mono\b/g, "").trim()
+  );
 
-        return (
-          <span
-            key={i}
-            className={cn(revealed ? revealedClassName : encryptedClassName)}
-          >
-            {display}
-          </span>
-        );
-      })}
-    </motion.span>
+  return (
+    <span ref={containerRef} className={cn(className)} aria-label={text}>
+      <span
+        ref={revealedRef}
+        className={cn(revealedClassName)}
+        style={{ opacity: prefersReducedMotion ? 1 : 0 }}
+      >
+        {text}
+      </span>
+      <span
+        ref={encryptedRef}
+        aria-hidden="true"
+        className={smoothEncryptedClass}
+      />
+    </span>
   );
 };

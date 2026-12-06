@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { EncryptedText } from "@/components/ui/EncryptedText";
 import { PROFILE, TESTIMONIALS } from "@/data/portfolioData";
 
 const REEL_CARDS = [
@@ -43,22 +44,28 @@ export default function PearlTestimonialsAndReels() {
 
   return (
     <>
-      {/* ================= STAGGERED 5-CARD TESTIMONIALS BENTO GRID ================= */}
-      <section className="relative w-full bg-black py-24 md:py-32">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-12 space-y-14">
+      <section className="relative w-full bg-black py-20 sm:py-24 md:py-32">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-12 space-y-14">
           <div className="text-center space-y-3">
-            <h2 className="text-[clamp(2.8rem,6.5vw,5.8rem)] font-extrabold tracking-[-0.045em] leading-[0.95] text-white">
-              Trusted by{" "}
-              <em className="serif-italic font-normal text-[#dfe3f0]">
-                Collaborators.
-              </em>
+            <h2 className="text-[clamp(2.6rem,6.5vw,5.8rem)] font-extrabold tracking-[-0.045em] leading-[0.95] text-white">
+              <EncryptedText
+                text="Trusted by "
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
+              <EncryptedText
+                text="Collaborators."
+                className="serif-italic font-normal text-[#dfe3f0]"
+                encryptedClassName="text-[#1d4dff] font-mono not-italic"
+              />
             </h2>
             <p className="text-sm sm:text-base text-[#8a8a93]">
-              Notes from clinic operators, designers, and engineering peers.
+              <EncryptedText
+                text="Notes from clinic operators, designers, and engineering peers."
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
             </p>
           </div>
 
-          {/* 6-Column Grid: 3 cards on row 1, 2 centered cards on row 2 */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
             {TESTIMONIALS.map((item, idx) => {
               let colSpan = "lg:col-span-2";
@@ -74,7 +81,6 @@ export default function PearlTestimonialsAndReels() {
                   transition={{ duration: 0.65, delay: idx * 0.06 }}
                   className={`${colSpan} pearl-surface relative overflow-hidden rounded-3xl p-7 sm:p-8 flex flex-col justify-between gap-8`}
                 >
-                  {/* Giant Subtle Italic Watermark Quote Mark */}
                   <span
                     aria-hidden="true"
                     className="serif-italic pointer-events-none absolute -top-6 right-5 text-[8rem] leading-none text-white/[0.05] select-none"
@@ -83,16 +89,21 @@ export default function PearlTestimonialsAndReels() {
                   </span>
 
                   <div className="space-y-4 relative z-10">
-                    <div className="flex gap-1 text-[#2997ff] text-sm tracking-widest">
+                    <div className="flex gap-1 text-[#1d4dff] text-sm tracking-widest">
                       ★★★★★
                     </div>
                     <p className="text-sm sm:text-base text-[#d2d2da] leading-relaxed">
-                      &ldquo;{item.quote}&rdquo;
+                      &ldquo;
+                      <EncryptedText
+                        text={item.quote}
+                        encryptedClassName="text-[#1d4dff] font-mono"
+                      />
+                      &rdquo;
                     </p>
                   </div>
 
                   <div className="flex items-center gap-3.5 relative z-10">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-white via-[#cfd6ea] to-[#68759c] text-xs font-bold text-black">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-white via-[#cfd6ea] to-[#68759c] text-xs font-bold text-black">
                       {item.name
                         .split(" ")
                         .slice(0, 2)
@@ -101,9 +112,17 @@ export default function PearlTestimonialsAndReels() {
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-white">
-                        {item.name}
+                        <EncryptedText
+                          text={item.name}
+                          encryptedClassName="text-[#1d4dff] font-mono"
+                        />
                       </p>
-                      <p className="text-xs text-[#8a8a93]">{item.role}</p>
+                      <p className="text-xs text-[#8a8a93]">
+                        <EncryptedText
+                          text={item.role}
+                          encryptedClassName="text-[#1d4dff] font-mono"
+                        />
+                      </p>
                     </div>
                   </div>
                 </motion.div>
@@ -113,16 +132,27 @@ export default function PearlTestimonialsAndReels() {
         </div>
       </section>
 
-      {/* ================= 4-COLUMN 9:16 REELS IN MOTION ================= */}
       <section className="relative w-full bg-black py-20 md:py-28">
-        <div className="mx-auto max-w-[1360px] px-6 sm:px-12 space-y-12">
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-12 space-y-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.22em] text-[#7d94ff] block mb-2">
-                → Motion &amp; Craft
+                →{" "}
+                <EncryptedText
+                  text="Motion & Craft"
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
               </span>
               <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.04em] text-white">
-                Builds <em className="serif-italic font-normal">in motion.</em>
+                <EncryptedText
+                  text="Builds "
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
+                <EncryptedText
+                  text="in motion."
+                  className="serif-italic font-normal"
+                  encryptedClassName="text-[#1d4dff] font-mono not-italic"
+                />
               </h2>
             </div>
 
@@ -141,7 +171,7 @@ export default function PearlTestimonialsAndReels() {
             {REEL_CARDS.map((reel) => (
               <div
                 key={reel.id}
-                className="group relative aspect-[9/16] overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#0b0b0f] transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(29,77,255,0.22)]"
+                className="group relative aspect-[9/16] overflow-hidden rounded-2xl sm:rounded-[1.75rem] border border-white/12 bg-[#0b0b0f] transition-transform duration-500 hover:-translate-y-2 hover:shadow-[0_24px_60px_rgba(29,77,255,0.22)]"
               >
                 {reel.type === "video" ? (
                   <video
@@ -165,10 +195,16 @@ export default function PearlTestimonialsAndReels() {
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4">
                   <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#7d94ff] block">
-                    {reel.tag}
+                    <EncryptedText
+                      text={reel.tag}
+                      encryptedClassName="text-[#1d4dff] font-mono"
+                    />
                   </span>
                   <p className="text-sm sm:text-base font-semibold text-white">
-                    {reel.title}
+                    <EncryptedText
+                      text={reel.title}
+                      encryptedClassName="text-[#1d4dff] font-mono"
+                    />
                   </p>
                 </div>
               </div>

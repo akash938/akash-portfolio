@@ -9,6 +9,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { Cpu, Globe, Layers, Sparkles, Zap } from "lucide-react";
+import { EncryptedText } from "@/components/ui/EncryptedText";
 
 function SpotlightBentoCard({
   children,
@@ -236,19 +237,29 @@ export default function PearlStatsAndFacts() {
           <div className="space-y-2">
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-[#7d94ff]">
               <Sparkles className="h-3.5 w-3.5" />
-              Inside the Workflow
+              <EncryptedText
+                text="Inside the Workflow"
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
             </span>
             <h2 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-[-0.045em] leading-[0.96] text-white">
-              Crafted down to{" "}
-              <em className="serif-italic font-normal text-[#dfe3f0]">
-                every detail.
-              </em>
+              <EncryptedText
+                text="Crafted down to "
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
+              <EncryptedText
+                text="every detail."
+                className="serif-italic font-normal text-[#dfe3f0]"
+                encryptedClassName="text-[#1d4dff] font-mono not-italic"
+              />
             </h2>
           </div>
 
           <p className="text-sm sm:text-base text-[#8a8a93] max-w-sm">
-            Interactive telemetry, hardware rituals, and engineering benchmarks
-            behind my builds.
+            <EncryptedText
+              text="Interactive telemetry, hardware rituals, and engineering benchmarks behind my builds."
+              encryptedClassName="text-[#1d4dff] font-mono"
+            />
           </p>
         </div>
 
@@ -258,8 +269,11 @@ export default function PearlStatsAndFacts() {
           <SpotlightBentoCard className="md:col-span-6 lg:col-span-7 flex flex-col justify-between gap-8">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 text-xs text-[#d2d2da]">
-                <Cpu className="h-3.5 w-3.5 text-[#7d94ff]" />
-                <span>MacBook Air · Muscle Memory</span>
+                <Cpu className="h-3.5 w-3.5 text-[#1d4dff]" />
+                <EncryptedText
+                  text="MacBook Air · Muscle Memory"
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
               </div>
               <span className="tabular-nums text-xs font-medium text-[#8a8a93]">
                 Saves triggered:{" "}
@@ -271,12 +285,21 @@ export default function PearlStatsAndFacts() {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-8 py-2">
               <div className="space-y-2 text-center sm:text-left max-w-xs">
                 <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
-                  Press <span className="text-[#7d94ff]">⌘ + S</span> to test
-                  the reflex.
+                  <EncryptedText
+                    text="Press "
+                    encryptedClassName="text-[#1d4dff] font-mono"
+                  />
+                  <span className="text-[#1d4dff]">⌘ + S</span>{" "}
+                  <EncryptedText
+                    text="to test the reflex."
+                    encryptedClassName="text-[#1d4dff] font-mono"
+                  />
                 </h3>
                 <p className="text-sm text-[#8a8a93] leading-relaxed">
-                  Even with auto-save enabled — clicking these keys mirrors my
-                  real MacBook habit after every clean line of code.
+                  <EncryptedText
+                    text="Even with auto-save enabled — clicking these keys mirrors my real MacBook habit after every clean line of code."
+                    encryptedClassName="text-[#1d4dff] font-mono"
+                  />
                 </p>
               </div>
 
@@ -323,14 +346,22 @@ export default function PearlStatsAndFacts() {
             <div className="space-y-3 text-center sm:text-left">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#7d94ff]">
                 <Zap className="h-3.5 w-3.5" />
-                Motion Benchmark
+                <EncryptedText
+                  text="Motion Benchmark"
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-white">
-                Fluid 60–120fps interfaces.
+                <EncryptedText
+                  text="Fluid 60–120fps interfaces."
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
               </h3>
-              <p className="text-sm text-[#8a8a93] leading-relaxed max-w-[230px]">
-                Zero jank, GPU-composited transforms, and obsessive optical
-                alignment.
+              <p className="text-sm text-[#8a8a93] leading-relaxed max-w-[230px] mx-auto sm:mx-0">
+                <EncryptedText
+                  text="Zero jank, GPU-composited transforms, and obsessive optical alignment."
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
               </p>
             </div>
 
@@ -380,7 +411,7 @@ export default function PearlStatsAndFacts() {
           <SpotlightBentoCard className="md:col-span-3 lg:col-span-4 flex flex-col justify-between gap-6">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a8a93]">
-                Shipped Output
+                <EncryptedText text="Shipped Output" revealDelayMs={45} />
               </span>
               <Layers className="h-4 w-4 text-white/60" />
             </div>
@@ -411,7 +442,7 @@ export default function PearlStatsAndFacts() {
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-[#8a8a93]">
                 <Globe className="h-3.5 w-3.5 text-[#7d94ff]" />
-                Dubai, UAE
+                <EncryptedText text="Dubai, UAE" revealDelayMs={55} />
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1d4dff]/20 border border-[#7d94ff]/30 px-2.5 py-0.5 text-[10px] font-semibold text-[#9eb0ff]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#7d94ff] animate-ping" />
@@ -421,7 +452,9 @@ export default function PearlStatsAndFacts() {
 
             {/* Orbital Rings + Live Clock */}
             <div className="relative py-3">
-              <p className="text-xs text-[#8a8a93] mb-1">Local Studio Time</p>
+              <p className="text-xs text-[#8a8a93] mb-1">
+                <EncryptedText text="Local Studio Time" revealDelayMs={45} />
+              </p>
               <div className="tabular-nums text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
                 {dubaiTime}
               </div>
@@ -440,7 +473,7 @@ export default function PearlStatsAndFacts() {
           <SpotlightBentoCard className="md:col-span-6 lg:col-span-4 flex flex-col justify-between gap-5">
             <div className="flex items-center justify-between">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8a8a93]">
-                12+ Core Stack
+                <EncryptedText text="12+ Core Stack" revealDelayMs={45} />
               </span>
 
               {/* Mini Segmented Pill */}
@@ -474,14 +507,14 @@ export default function PearlStatsAndFacts() {
               <div className="rounded-2xl border border-white/12 bg-white/[0.03] p-4 space-y-3">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-white">
-                    Flutter · React 19 · Next.js
+                    <EncryptedText text="Flutter · React 19 · Next.js" revealDelayMs={32} />
                   </span>
                   <span className="h-2 w-2 rounded-full bg-white" />
                 </div>
                 <div className="h-2 w-4/5 rounded-full bg-gradient-to-r from-white via-[#9eb0ff] to-transparent opacity-80" />
                 <div className="h-2 w-3/5 rounded-full bg-white/20" />
                 <p className="text-xs text-[#8a8a93] pt-1">
-                  Deleting complexity until interfaces feel weightless.
+                  <EncryptedText text="Deleting complexity until interfaces feel weightless." revealDelayMs={20} />
                 </p>
               </div>
             ) : (

@@ -5,15 +5,26 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { useReducedMotion } from "framer-motion";
+import { EncryptedText } from "@/components/ui/EncryptedText";
 import { ALL_APP_SCREENS } from "@/data/portfolioData";
 
 export default function PearlScreenCylinderStage() {
   const prefersReducedMotion = useReducedMotion();
   const [angle, setAngle] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [radius, setRadius] = useState(480);
   const dragStartX = useRef(0);
   const dragStartAngle = useRef(0);
   const draggingRef = useRef(false);
+
+  useEffect(() => {
+    const updateRadius = () => {
+      setRadius(window.innerWidth < 1280 ? 390 : 490);
+    };
+    updateRadius();
+    window.addEventListener("resize", updateRadius, { passive: true });
+    return () => window.removeEventListener("resize", updateRadius);
+  }, []);
 
   useEffect(() => {
     if (prefersReducedMotion) return;
@@ -53,34 +64,42 @@ export default function PearlScreenCylinderStage() {
   };
 
   const total = ALL_APP_SCREENS.length;
-  const radius = 500;
 
   return (
-    <section className="relative w-full bg-black py-24 md:py-32 overflow-hidden">
-      {/* Header */}
-      <div className="mx-auto max-w-3xl px-6 text-center space-y-4">
-        <h2 className="text-[clamp(2.8rem,6.8vw,6.2rem)] font-extrabold tracking-[-0.045em] leading-[0.95] text-white">
-          Interface <em className="serif-italic font-normal text-[#dfe3f0]">Stage.</em>
+    <section className="relative w-full bg-black py-20 sm:py-24 md:py-32 overflow-hidden">
+      <div className="mx-auto max-w-3xl px-5 sm:px-6 text-center space-y-4">
+        <h2 className="text-[clamp(2.5rem,6.8vw,6.2rem)] font-extrabold tracking-[-0.045em] leading-[0.95] text-white">
+          <EncryptedText
+            text="Interface "
+            encryptedClassName="text-[#1d4dff] font-mono"
+          />
+          <EncryptedText
+            text="Stage."
+            className="serif-italic font-normal text-[#dfe3f0]"
+            encryptedClassName="text-[#1d4dff] font-mono not-italic"
+          />
         </h2>
         <p className="text-sm sm:text-base text-[#8a8a93] max-w-lg mx-auto">
-          Drag horizontally to orbit real mobile screens engineered across
-          wellness, urban mobility, and subscription apps.
+          <EncryptedText
+            text="Swipe or drag horizontally to orbit real mobile screens engineered across wellness, urban mobility, and subscription apps."
+            encryptedClassName="text-[#1d4dff] font-mono"
+          />
         </p>
       </div>
 
-      {/* Desktop 3D Perspective Cylinder Carousel */}
+      {/* Laptop & Desktop 3D Cylinder */}
       <div
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerLeave={onPointerUp}
-        className={`hidden md:flex relative mx-auto my-14 h-[430px] w-full items-center justify-center select-none ${
+        className={`hidden lg:flex relative mx-auto my-14 h-[410px] xl:h-[440px] w-full items-center justify-center select-none touch-pan-y ${
           dragging ? "cursor-grabbing" : "cursor-grab"
         }`}
         style={{ perspective: "1500px" }}
       >
         <div
-          className="relative h-[320px] w-[195px]"
+          className="relative h-[300px] w-[182px] xl:h-[325px] xl:w-[196px]"
           style={{ transformStyle: "preserve-3d" }}
         >
           {ALL_APP_SCREENS.map((screen, idx) => {
@@ -88,7 +107,7 @@ export default function PearlScreenCylinderStage() {
             const rad = (itemDeg * Math.PI) / 180;
             const x = Math.sin(rad) * radius;
             const z = Math.cos(rad) * radius - radius * 0.35;
-            const normalizedDepth = (Math.cos(rad) + 1) / 2; // 0 back -> 1 front
+            const normalizedDepth = (Math.cos(rad) + 1) / 2;
             const opacity = 0.22 + normalizedDepth * 0.78;
             const scale = 0.78 + normalizedDepth * 0.22;
 
@@ -114,7 +133,6 @@ export default function PearlScreenCylinderStage() {
                   draggable={false}
                   className="object-cover pointer-events-none"
                 />
-                {/* Glossy Glass Edge Highlight */}
                 <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-white/25 bg-gradient-to-tr from-black/45 via-transparent to-white/12" />
               </div>
             );
@@ -122,26 +140,33 @@ export default function PearlScreenCylinderStage() {
         </div>
       </div>
 
-      {/* Mobile Horizontal Touch Swipe Strip */}
-      <div className="md:hidden mt-10 flex gap-4 overflow-x-auto px-6 pb-4 snap-x snap-mandatory">
-        {ALL_APP_SCREENS.slice(0, 8).map((screen, idx) => (
+      {/* Mobile & Tablet Touch Swipe Strip */}
+      <div className="lg:hidden mt-10 flex gap-4 sm:gap-5 overflow-x-auto px-5 sm:px-10 pb-4 snap-x snap-mandatory">
+        {ALL_APP_SCREENS.map((screen, idx) => (
           <div
             key={idx}
-            className="snap-center shrink-0 relative w-52 aspect-[9/19] rounded-[1.5rem] border border-white/15 overflow-hidden bg-[#0d0d11]"
+            className="snap-center shrink-0 relative w-48 sm:w-56 aspect-[9/19] rounded-[1.5rem] border border-white/15 overflow-hidden bg-[#0d0d11]"
           >
             <Image
               src={screen.src}
               alt={screen.label}
               fill
-              sizes="210px"
+              sizes="(max-width: 640px) 192px, 224px"
               className="object-cover"
             />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
+              <span className="text-[11px] font-medium text-white/90">
+                <EncryptedText
+                  text={screen.label}
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
+              </span>
+            </div>
           </div>
         ))}
       </div>
 
-      {/* Bottom CTA */}
-      <div className="mt-8 flex justify-center">
+      <div className="mt-8 flex justify-center px-5">
         <Link
           href="/contact"
           className="group inline-flex items-center gap-3 rounded-full border border-white/15 bg-white/[0.05] hover:bg-white hover:text-black pl-6 pr-2 py-2 text-sm font-medium text-white transition-all duration-300"

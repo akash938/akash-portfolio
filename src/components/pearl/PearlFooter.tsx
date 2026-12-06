@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PearlMonogramSVG } from "@/components/pearl/PearlNavbar";
+import { EncryptedText } from "@/components/ui/EncryptedText";
 import { PROFILE } from "@/data/portfolioData";
 
 import flutterLogo from "@/assets/logos/flutter.svg";
@@ -38,32 +39,41 @@ const BENTO_ICONS = [
 export default function PearlFooter() {
   return (
     <footer className="no-print relative w-full bg-black border-t border-white/10 pt-20 pb-12">
-      <div className="mx-auto max-w-[1360px] px-6 sm:px-12">
-        {/* Main 2-Column Editorial Grid */}
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center pb-20 border-b border-white/10">
-          {/* Left Column: Contact & Socials */}
           <div className="lg:col-span-7 space-y-9">
             <div className="space-y-4">
               <span className="inline-flex items-center gap-2 text-sm font-medium text-[#d2d2da]">
-                <span className="text-[#2997ff]">→</span> Contact
+                <span className="text-[#1d4dff]">→</span>{" "}
+                <EncryptedText
+                  text="Contact"
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
               </span>
 
-              <h2 className="text-[clamp(3rem,7vw,6.2rem)] font-extrabold tracking-[-0.045em] leading-[0.95] text-white">
-                Let&apos;s{" "}
-                <em className="serif-italic font-normal text-[#dfe3f0]">
-                  work together.
-                </em>
+              <h2 className="text-[clamp(2.6rem,7vw,6.2rem)] font-extrabold tracking-[-0.045em] leading-[0.95] text-white">
+                <EncryptedText
+                  text="Let's "
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
+                <EncryptedText
+                  text="work together."
+                  className="serif-italic font-normal text-[#dfe3f0]"
+                  encryptedClassName="text-[#1d4dff] font-mono not-italic"
+                />
               </h2>
             </div>
 
-            {/* Expanding-Gap Underlined Email Link */}
             <div>
               <a
                 href={`mailto:${PROFILE.email}`}
-                className="group inline-flex items-center gap-3 hover:gap-5 border-b border-[#2997ff]/70 pb-2 text-lg sm:text-2xl md:text-3xl font-medium text-white transition-all duration-300"
+                className="group inline-flex items-center gap-2.5 sm:gap-3 hover:gap-5 border-b border-[#1d4dff]/80 pb-2 text-base sm:text-2xl md:text-3xl font-medium text-white break-all sm:break-normal transition-all duration-300"
               >
-                <span>{PROFILE.email}</span>
-                <ArrowUpRight className="h-6 w-6 text-[#2997ff]" />
+                <EncryptedText
+                  text={PROFILE.email}
+                  encryptedClassName="text-[#1d4dff] font-mono"
+                />
+                <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6 shrink-0 text-[#1d4dff]" />
               </a>
             </div>
 
@@ -72,8 +82,18 @@ export default function PearlFooter() {
                 <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#8a8a93]">
                   Phone &amp; Location
                 </span>
-                <p className="text-base font-medium text-white">{PROFILE.phone}</p>
-                <p className="text-sm text-[#8a8a93]">{PROFILE.location}</p>
+                <p className="text-base font-medium text-white">
+                  <EncryptedText
+                    text={PROFILE.phone}
+                    encryptedClassName="text-[#1d4dff] font-mono"
+                  />
+                </p>
+                <p className="text-sm text-[#8a8a93]">
+                  <EncryptedText
+                    text={PROFILE.location}
+                    encryptedClassName="text-[#1d4dff] font-mono"
+                  />
+                </p>
               </div>
 
               <div className="space-y-2.5">
@@ -97,36 +117,28 @@ export default function PearlFooter() {
             </div>
           </div>
 
-          {/* Right Column: 4x4 Bento Collage with Center 3D White Pearl Portrait */}
           <div className="lg:col-span-5">
             <div className="mx-auto max-w-md aspect-square grid grid-cols-4 grid-rows-4 gap-2.5 p-3 rounded-[2rem] pearl-surface">
-              {/* Row 1: 4 Tech Marks */}
               {BENTO_ICONS.slice(0, 4).map((logo, idx) => (
                 <BentoLogoTile key={`r1-${idx}`} logo={logo} />
               ))}
 
-              {/* Row 2 & 3 Left Tile */}
               <BentoLogoTile logo={BENTO_ICONS[4]} />
 
-              {/* Center 2x2 White Pearl Character Portrait */}
-              <div className="col-span-2 row-span-2 relative overflow-hidden rounded-2xl border border-white/20 bg-black">
+              <div className="col-span-2 row-span-2 relative overflow-hidden rounded-2xl border border-white/20 bg-[#09090d]">
                 <Image
-                  src="/images/pearl/hero-pearl.jpg"
+                  src="/images/pearl/hero-pearl.png"
                   alt="Akash 3D White Pearl Portrait"
                   fill
                   sizes="220px"
-                  className="object-cover object-top"
+                  className="object-contain object-top pt-2"
                 />
               </div>
 
-              {/* Row 2 Right Tile */}
               <BentoLogoTile logo={BENTO_ICONS[5]} />
-
-              {/* Row 3 Left & Right Tiles */}
               <BentoLogoTile logo={BENTO_ICONS[6]} />
               <BentoLogoTile logo={BENTO_ICONS[7]} />
 
-              {/* Row 4: 4 Tech Marks */}
               {BENTO_ICONS.slice(8, 12).map((logo, idx) => (
                 <BentoLogoTile key={`r4-${idx}`} logo={logo} />
               ))}
@@ -134,17 +146,23 @@ export default function PearlFooter() {
           </div>
         </div>
 
-        {/* Bottom Signature Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <PearlMonogramSVG className="h-9 w-9" />
             <span className="text-sm font-semibold tracking-[-0.02em] text-white">
-              {PROFILE.name}
+              <EncryptedText
+                text={PROFILE.name}
+                encryptedClassName="text-[#1d4dff] font-mono"
+              />
             </span>
           </div>
 
           <p className="text-xs sm:text-sm text-[#8a8a93]">
-            <span className="text-[#7d94ff]">→</span> {PROFILE.sinceTag}
+            <span className="text-[#1d4dff]">→</span>{" "}
+            <EncryptedText
+              text={PROFILE.sinceTag}
+              encryptedClassName="text-[#1d4dff] font-mono"
+            />
           </p>
         </div>
       </div>
@@ -152,7 +170,11 @@ export default function PearlFooter() {
   );
 }
 
-function BentoLogoTile({ logo }: { logo: { src: string; height: number; width: number } }) {
+function BentoLogoTile({
+  logo,
+}: {
+  logo: { src: string; height: number; width: number };
+}) {
   return (
     <div className="flex items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.02] hover:bg-white/[0.07] transition-colors">
       <Image
