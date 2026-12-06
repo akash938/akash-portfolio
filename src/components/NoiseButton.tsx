@@ -10,11 +10,11 @@ export default function NoiseButtonSection({text}:NoiseButtonProps) {
       {/* Content on top */}
       <div className="relative z-10">
         <button className="relative inline-flex items-center px-8 py-3 rounded-full font-medium text-white group">
-          {/* Gradient border */}
-          <span className="absolute inset-0 rounded-full bg-gradient-to-r from-green-900 to-green-500 blur opacity-75 group-hover:opacity-100 transition duration-300"></span>
+          {/* Apple Sapphire Gradient border */}
+          <span className="absolute inset-0 rounded-full bg-gradient-to-r from-[#0071e3] to-[#2997ff] blur opacity-75 group-hover:opacity-100 transition duration-300"></span>
 
-          {/* Black overlay inside the gradient */}
-          <span className="absolute inset-0 bg-black rounded-full"></span>
+          {/* Space-Black overlay inside the gradient */}
+          <span className="absolute inset-0 bg-[#161617] border border-white/15 group-hover:border-[#2997ff]/60 rounded-full transition-colors"></span>
 
           {/* Button content */}
           <span className="relative flex items-center gap-2 hover:cursor-pointer matrix-text">

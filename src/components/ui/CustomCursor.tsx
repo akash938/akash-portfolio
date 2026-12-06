@@ -66,7 +66,7 @@ export default function CustomCursor() {
             scale: hover ? 0 : 1,
           }}
           transition={{ type: "spring", stiffness: 500, damping: 30 }}
-          className="w-2 h-2 bg-green-500 rounded-full"
+          className="w-2 h-2 bg-[#2997ff] rounded-full"
         />
       </motion.div>
       {/* MAIN RING */}
@@ -80,14 +80,14 @@ export default function CustomCursor() {
         }}
         transition={{ type: "spring", stiffness: 120, damping: 20 }}
       >
-        <div className="w-24 h-24 border border-green-500 rounded-full opacity-80 shadow-[0_0_25px_rgba(34,197,94,0.6)]" />
+        <div className="w-24 h-24 border border-[#2997ff]/70 rounded-full opacity-80 shadow-[0_0_25px_rgba(41,151,255,0.45)]" />
       </motion.div>
 
-      {/* FIRST RING BLACK MASK */}
+      {/* FIRST RING MASK */}
       <AnimatePresence>
         {hover && (
           <motion.div
-            className="fixed top-0 left-0 pointer-events-none z-[9997] mix-blend-multiply"
+            className="fixed top-0 left-0 pointer-events-none z-[9997] mix-blend-difference"
             initial={{ opacity: 0, scale: 0.6 }}
             animate={{
               x: pos.x - RING_RADIUS,
@@ -98,8 +98,7 @@ export default function CustomCursor() {
             exit={{ opacity: 0, scale: 0.4 }}
             transition={{ type: "spring", stiffness: 120, damping: 18 }}
           >
-            {/* WHITE makes text BLACK, GREEN makes text WHITE */}
-            <div className="w-24 h-24 rounded-full bg-green-500" />
+            <div className="w-24 h-24 rounded-full bg-white" />
           </motion.div>
         )}
       </AnimatePresence>
@@ -119,7 +118,7 @@ export default function CustomCursor() {
             exit={{ opacity: 0, scale: 0.5 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="w-24 h-24 border border-green-500 rounded-full" />
+            <div className="w-24 h-24 border border-white/40 rounded-full" />
           </motion.div>
         )}
       </AnimatePresence>

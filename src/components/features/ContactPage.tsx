@@ -112,9 +112,9 @@ export default function ContactPage() {
 
   return (
     <>
-      <main className="relative min-h-screen bg-white overflow-hidden flex items-center">
-        {/* Gradient Blob */}
-        <div className="absolute -left-40 top-20 w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] lg:w-[420px] lg:h-[420px] bg-gradient-to-br from-green-500 to-green-500 rounded-full blur-3xl opacity-80" />
+      <main className="relative min-h-screen bg-[#f5f5f7] overflow-hidden flex items-center">
+        {/* Apple Sapphire Ambient Gradient Blob */}
+        <div className="absolute -left-40 top-20 w-[280px] h-[280px] sm:w-[350px] sm:h-[350px] lg:w-[420px] lg:h-[420px] bg-gradient-to-br from-[#0071e3]/35 to-[#2997ff]/25 rounded-full blur-3xl opacity-80" />
 
         {/* Content */}
         <motion.div

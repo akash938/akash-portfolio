@@ -10,7 +10,7 @@ import cube from "@/assets/images/matrix_cubes.png";
 
 export default function Footer() {
   return (
-    <main className="w-full bg-white flex justify-center">
+    <main className="w-full bg-[#f5f5f7] flex justify-center">
       <div
         className="
           w-full
@@ -38,19 +38,19 @@ export default function Footer() {
               <h1 className="mb-4 text-white font-semibold text-xl">SOCIAL</h1>
               <Link
                 href="https://www.linkedin.com/in/akashnadukkandy/"
-                className="block text-white hover:text-green-500"
+                className="block text-[#f5f5f7] hover:text-[#2997ff] transition-colors"
               >
                 LinkedIn
               </Link>
               <Link
                 href="https://www.instagram.com/akx.hxo?igsh=MTYwdHcza3k5ZWE5MA=="
-                className="block text-white hover:text-green-500"
+                className="block text-[#f5f5f7] hover:text-[#2997ff] transition-colors"
               >
                 Instagram
               </Link>
               <Link
                 href="https://x.com/akashbr17"
-                className="block text-white hover:text-green-500"
+                className="block text-[#f5f5f7] hover:text-[#2997ff] transition-colors"
               >
                 X
               </Link>
@@ -79,7 +79,8 @@ export default function Footer() {
               alt=""
               className="
         w-10 sm:w-12 md:w-16 lg:w-20
-        opacity-80 hover:opacity-100
+        grayscale contrast-110 brightness-105
+        opacity-75 hover:opacity-100
         transition
       "
             />

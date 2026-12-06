@@ -1,51 +1,28 @@
-import "./globals.css";
-import FloatingNavbar from "@/components/FloatingNavbar";
-import Home from "@/components/features/Home";
-// import HogueSection from "@/components/features/HogueSection";
-import AboutPage from "@/components/features/AboutPage";
-import ServicesPage from "@/components/features/ServicesPage";
-import ContactPage from "@/components/features/ContactPage";
-import ProjectPage from "@/components/features/ProjectPage";
-import CustomCursor from "@/components/ui/CustomCursor";
-import Navbar from "@/components/features/Navbar";
+"use client";
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+import React, { useState } from "react";
+import PearlPreloader from "@/components/pearl/PearlPreloader";
+import PearlHeroStage from "@/components/pearl/PearlHeroStage";
+import PearlIntroAndMonogram from "@/components/pearl/PearlIntroAndMonogram";
+import PearlStatsAndFacts from "@/components/pearl/PearlStatsAndFacts";
+import PearlProjectsShowcase from "@/components/pearl/PearlProjectsShowcase";
+import PearlScreenCylinderStage from "@/components/pearl/PearlScreenCylinderStage";
+import PearlAppleResume from "@/components/pearl/PearlAppleResume";
+import PearlTestimonialsAndReels from "@/components/pearl/PearlTestimonialsAndReels";
+
+export default function HomePage() {
+  const [ready, setReady] = useState(false);
+
   return (
-    <>
-      {/* Navbar */}
-      <CustomCursor />
-      <div className="top-0 left-0 w-full z-[9999] flex justify-center">
-        <Navbar />
-      </div>
-      <div className="fixed top-0 left-0 w-full flex justify-center z-10">
-        <FloatingNavbar />
-      </div>
-      <section id="home">
-        <Home />
-      </section>
-
-      {/* <HogueSection /> */}
-      <section id="about">
-        <AboutPage />
-      </section>
-
-      <section id="services">
-        <ServicesPage />
-      </section>
-
-      <section id="projects">
-        <ProjectPage />
-      </section>
-
-      <section id="contact">
-        <ContactPage />
-      </section>
-
-      {children}
-    </>
+    <main className="min-h-screen w-full bg-black text-[#f5f5f7]">
+      <PearlPreloader onComplete={() => setReady(true)} />
+      <PearlHeroStage ready={ready} />
+      <PearlIntroAndMonogram />
+      <PearlStatsAndFacts />
+      <PearlProjectsShowcase />
+      <PearlScreenCylinderStage />
+      <PearlAppleResume />
+      <PearlTestimonialsAndReels />
+    </main>
   );
 }

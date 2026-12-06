@@ -65,19 +65,19 @@ export const FloatingNav = ({
       >
         <div
           className="
-            flex w-full max-w-7xl items-center justify-between
-            rounded-2xl border border-black/10
-            bg-green-500/5 px-8 py-3
-            backdrop-blur-md shadow-lg
+            flex w-full max-w-5xl items-center justify-between
+            rounded-full border border-white/15
+            bg-[#1d1d1f]/75 px-8 py-3
+            backdrop-blur-2xl shadow-[0_8px_32px_rgba(0,0,0,0.45)]
           "
         >
           {/* Nav items */}
-          <div className="grid grid-flow-col py-2 auto-cols-max gap-x-4 md:gap-x-20 lg:gap-x-40 xl:gap-x-56 w-full text-center justify-center">
+          <div className="flex items-center justify-evenly py-1.5 w-full text-center">
             {navItems.map((item, idx) => (
               <button
                 key={idx}
                 onClick={() => scrollToSection(item.link)}
-                className="text-sm text-green-500 hover:text-green-700 matrix-text transition px-2"
+                className="cursor-hover text-sm text-[#f5f5f7]/85 hover:text-[#2997ff] font-medium tracking-tight transition px-3"
               >
                 {item.name}
               </button>

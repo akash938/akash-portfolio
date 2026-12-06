@@ -25,9 +25,9 @@ export default function AboutPage() {
   return (
     <main className="relative min-h-screen w-full bg-black overflow-hidden flex items-center justify-center">
 
-      {/* Floating Images */}
+      {/* Floating Images (Apple Titanium Finish) */}
       <motion.div className="absolute top-2 left-2 sm:top-4 sm:left-4" {...floatAnimation}>
-        <Image src={x} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40" />
+        <Image src={x} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40 grayscale contrast-110 brightness-105 opacity-85" />
       </motion.div>
 
       <motion.div
@@ -35,7 +35,7 @@ export default function AboutPage() {
         {...floatAnimation}
         transition={{ ...floatAnimation.transition, delay: 0.4 }}
       >
-        <Image src={cube} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40" />
+        <Image src={cube} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40 grayscale contrast-110 brightness-105 opacity-85" />
       </motion.div>
 
       <motion.div
@@ -43,7 +43,7 @@ export default function AboutPage() {
         {...floatAnimation}
         transition={{ ...floatAnimation.transition, delay: 0.8 }}
       >
-        <Image src={heart} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40" />
+        <Image src={heart} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40 grayscale contrast-110 brightness-105 opacity-85" />
       </motion.div>
 
       <motion.div
@@ -51,7 +51,7 @@ export default function AboutPage() {
         {...floatAnimation}
         transition={{ ...floatAnimation.transition, delay: 1.2 }}
       >
-        <Image src={eye} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40" />
+        <Image src={eye} alt="" className="w-16 sm:w-24 md:w-32 lg:w-40 grayscale contrast-110 brightness-105 opacity-85" />
       </motion.div>
 
       {/* Content */}
@@ -111,7 +111,7 @@ export default function AboutPage() {
             (skill) => (
               <span
                 key={skill}
-                className="px-4 py-1 rounded-full matrix-text cursor-hover bg-green-900/20 text-green-500 text-xs sm:text-sm md:text-base"
+                className="px-4 py-1.5 rounded-full matrix-text cursor-hover bg-[#1d1d1f] border border-white/10 text-[#2997ff] text-xs sm:text-sm md:text-base"
               >
                 {skill}
               </span>

@@ -11,6 +11,7 @@ const navItem = {
 const sections = [
   { label: "Home", id: "home" },
   { label: "About", id: "about" },
+  { label: "Resume", id: "resume" },
   { label: "Projects", id: "projects" },
   { label: "Contact", id: "contact" },
 ];
@@ -44,7 +45,7 @@ export default function Navbar() {
             className="relative cursor-pointer"
             onClick={() => scrollToSection(item.id)}
           >
-            <span className="text-white hover:text-green-500 matrix-text">
+            <span className="text-[#f5f5f7]/85 hover:text-[#2997ff] text-sm font-medium tracking-tight transition-colors">
               {item.label}
             </span>
 
@@ -80,7 +81,7 @@ export default function Navbar() {
               <span
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className="text-lg text-white matrix-text hover:text-green-400 cursor-pointer"
+                className="text-lg text-[#f5f5f7] hover:text-[#2997ff] cursor-pointer transition-colors"
               >
                 {item.label}
               </span>

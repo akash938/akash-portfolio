@@ -1,234 +1,157 @@
 "use client";
 
+import React from "react";
 import { useParams } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { EncryptedText } from "@/components/ui/EncryptedText";
-
-gsap.registerPlugin(ScrollTrigger);
-const projectDetails = {
-  visualforge: {
-    title: "VisualForge",
-    subtitle: "Amritha Ayurveda",
-    coverImage: "/images/projectAmruthaAyurvedhaCover.png",
-    description: `Amritha is a comprehensive appointment-management application built for wellness centers and massage clinics offering services such as head massage, full-body massage, and various Ayurvedic therapies. The app provides a smooth and intuitive booking experience, allowing users to browse available treatments, select preferred dates and time slots, and securely register or log in to manage their appointments.
-On the administrative side, the application efficiently handles customer records, treatment details, pricing, and payment methods, reducing manual effort and operational errors. Each appointment is automatically tracked and organized within the system, ensuring clarity for both staff and clients.
-A key feature of the app is its automatic PDF generation. Once an appointment is confirmed, the app instantly creates a professionally formatted PDF invoice or receipt containing customer information, treatment details, date, time, and payment summary. This ensures accurate documentation, easy sharing, and a seamless end-to-end workflow.
-Designed with a calm and elegant user interface inspired by holistic wellness principles, Amritha bridges traditional Ayurvedic practices with modern digital convenience, delivering an efficient, reliable, and premium experience for both users and service providers.`,
-    screens: [
-      "/images/amritha/amritha1.jpeg",
-      "/images/amritha/amritha2.jpeg",
-      "/images/amritha/amritha3.jpeg",
-      "/images/amritha/amritha4.jpeg",
-      "/images/amritha/amritha5.jpeg",
-    ],
-  },
-  ecosphere: {
-    title: "EcoSphere",
-    subtitle: "Bike Shop",
-    coverImage: "/images/BikeShopCover.png",
-    description:
-      "EcoSphere is a modern bike shop mobile application designed to deliver a high-performance e-commerce experience for urban cyclists. The app focuses on clean visuals, smooth interactions, and an eco-conscious design language inspired by real-world product platforms.This project was built as a personal self-learning initiative to deepen my Flutter expertise. I translated a complete Figma design into a production-ready mobile app, ensuring pixel-perfect UI, scalable architecture, and maintainable code.The application features intuitive product browsing, detailed bike pages, specifications, and a seamless shopping flow — all wrapped in a fast, minimalist interface optimized for mobile devices.",
-    screens: [
-      "/images/bikeshop/bike1.jpeg",
-      "/images/bikeshop/bike2.jpeg",
-      "/images/bikeshop/bike3.jpeg",
-      "/images/bikeshop/bike4.jpeg",
-      "/images/bikeshop/bike5.jpeg",
-    ],
-  },
-  aeronode: {
-    title: "AeroNode",
-    subtitle: "Giffy",
-    coverImage: "/images/GiffyCover.png",
-    description: `Giffy is a service-booking application designed to simplify home and office cleaning services such as room cleaning, sweeping, mopping, dusting, and wiping. The app allows users to browse available services, select instant or scheduled bookings, and choose flexible subscription plans including monthly and yearly options based on their needs.\n\n
-    Users can easily customize their service requirements, add multiple services to a cart, and manage bookings through a smooth and intuitive interface. The platform supports recurring service scheduling, making it ideal for users who require regular cleaning without repeated manual bookings.\n\n
-    With a friendly and playful user interface combined with a professional service flow, Giffy delivers a reliable, convenient, and time-saving experience, bridging everyday cleaning needs with modern digital convenience.\n\n
-    `,
-    screens: [
-      "/images/giffy/giffy1.png",
-      "/images/giffy/giffy2.png",
-      "/images/giffy/giffy3.png",
-      "/images/giffy/giffy4.png",
-      "/images/giffy/giffy6.png",
-    ],
-  },
-};
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
+import { motion } from "framer-motion";
+import { CASE_STUDIES } from "@/data/portfolioData";
 
 export default function ProjectDetailPage() {
-  const { slug } = useParams();
-  const project = projectDetails[slug as keyof typeof projectDetails];
-  const containerRef = useRef(null);
+  const params = useParams();
+  const slug = typeof params?.slug === "string" ? params.slug : "";
+  const project = CASE_STUDIES.find((p) => p.slug === slug);
 
-  useEffect(() => {
-    if (!project) return;
-
-    const ctx = gsap.context(() => {
-      //initial load and animate Hero and Title
-      const tl = gsap.timeline();
-
-      tl.from(".hero-img", {
-        scale: 1.2,
-        duration: 1.5,
-        ease: "power4.out",
-      })
-        .from(
-          ".main-title",
-          {
-            y: 100,
-            opacity: 0,
-            duration: 1,
-            ease: "power3.out",
-          },
-          "-=1"
-        ) // Starts slightly before image finishes
-        .from(
-          ".sub-info",
-          {
-            x: -20,
-            opacity: 0,
-            duration: 0.8,
-          },
-          "-=0.5"
-        );
-
-      //  Scroll Triggered
-      gsap.from(".screen-card", {
-        scrollTrigger: {
-          trigger: ".screen-grid",
-          start: "top 80%", // Starts when the top of the grid hits 80% of viewport
-        },
-        y: 100,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.15, // Delay between each phone
-        ease: "power3.out",
-      });
-
-      // Description reveal
-      gsap.from(".desc-text", {
-        scrollTrigger: {
-          trigger: ".desc-section",
-          start: "top 85%",
-        },
-        y: 50,
-        opacity: 0,
-        duration: 1,
-        ease: "power2.out",
-      });
-
-      // Subtitle effect while scrolling
-      gsap.to(".hero-img", {
-        scrollTrigger: {
-          trigger: ".hero-container",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-        yPercent: 20,
-        ease: "none",
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, [project]);
-
-  if (!project)
+  if (!project) {
     return (
-      <div className="h-screen bg-black text-white flex items-center justify-center font-bold">
-        Project not found.
-      </div>
+      <main className="min-h-screen bg-black text-white flex flex-col items-center justify-center gap-4 px-6">
+        <p className="text-2xl font-semibold">Case study not found.</p>
+        <Link
+          href="/projects"
+          className="inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-2 text-sm text-[#d2d2da] hover:text-white"
+        >
+          <ArrowLeft className="h-4 w-4" />
+          All projects
+        </Link>
+      </main>
     );
+  }
 
   return (
-    <main
-      ref={containerRef}
-      className="bg-black min-h-screen text-white flex flex-col overflow-x-hidden"
-    >
-      {/* Cover Image */}
-      <section className="hero-container w-full h-[60vh] relative overflow-hidden">
-        <div className="hero-img relative w-full h-full">
+    <main className="min-h-screen w-full bg-black text-[#f5f5f7] pt-28 pb-24">
+      <div className="mx-auto max-w-[1280px] px-6 sm:px-12 space-y-14">
+        {/* Back Link */}
+        <div>
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-2 text-sm font-medium text-[#8a8a93] hover:text-white transition-colors"
+          >
+            <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            <span>All projects</span>
+          </Link>
+        </div>
+
+        {/* Editorial Case Study Header */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.75 }}
+          className="space-y-6"
+        >
+          <div className="flex flex-wrap items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#7d94ff]">
+            <span>Case Study {project.id}</span>
+            <span>·</span>
+            <span>{project.year}</span>
+            <span>·</span>
+            <span>{project.client}</span>
+          </div>
+
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <h1 className="text-[clamp(2.8rem,7.2vw,6.5rem)] font-extrabold tracking-[-0.045em] leading-[0.94] text-white">
+              {project.title}
+            </h1>
+
+            {project.externalUrl ? (
+              <a
+                href={project.externalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group self-start md:self-auto inline-flex items-center gap-2.5 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-black hover:scale-[1.03] transition-transform"
+              >
+                <span>Visit Live Site</span>
+                <ArrowUpRight className="h-4 w-4 text-[#1d4dff]" />
+              </a>
+            ) : null}
+          </div>
+
+          {/* Deliverables & Tech Stack Pills */}
+          <div className="flex flex-wrap gap-2 pt-2">
+            {project.deliverables.map((d) => (
+              <span
+                key={d}
+                className="rounded-full border border-white/15 bg-white/[0.06] px-4 py-1.5 text-xs font-medium text-white"
+              >
+                {d}
+              </span>
+            ))}
+            {project.stack.map((s) => (
+              <span
+                key={s}
+                className="rounded-full border border-white/10 bg-[#101014] px-4 py-1.5 text-xs text-[#9a9aa4]"
+              >
+                {s}
+              </span>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Hero Cover Showcase Board */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.98 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.85, delay: 0.1 }}
+          className="relative aspect-[16/9] w-full overflow-hidden rounded-[2rem] border border-white/12 bg-[#0c0c10]"
+        >
           <Image
             src={project.coverImage}
             alt={project.title}
             fill
-            className="object-cover"
             priority
+            sizes="100vw"
+            className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60" />
+        </motion.div>
+
+        {/* Overview Narrative */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 py-6 border-y border-white/10">
+          <div className="md:col-span-4 text-sm font-medium text-[#8a8a93]">
+            <span className="text-[#2997ff]">→</span> Architecture &amp; Story
+          </div>
+          <div className="md:col-span-8 space-y-5 text-base sm:text-lg text-[#cfcfd6] leading-relaxed">
+            {project.description.map((para, i) => (
+              <p key={i}>{para}</p>
+            ))}
+          </div>
         </div>
-      </section>
 
-      {/*  Subtitle */}
-      <section className="px-8 md:px-20 py-8 md:py-15">
-        <h1 className="main-title text-6xl md:text-[9rem] font-bold text-gray-300 cursor-hover tracking-tighter leading-none">
-          {project.subtitle}
-        </h1>
-        <div className="sub-info flex items-center gap-4 mt-7">
-          <div className="h-[1px] w-12 bg-neutral-700" />
-          <p className="text-xl md:text-2xl text-neutral-500 uppercase tracking-[0.3em]">
-            {project.title}
-          </p>
+        {/* Stacked Mobile / Interface Presentation Boards */}
+        <div className="space-y-6">
+          <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8a8a93]">
+            Interface Screens ({project.screens.length})
+          </h2>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+            {project.screens.map((src, idx) => (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.6, delay: idx * 0.06 }}
+                className="relative aspect-[9/19] overflow-hidden rounded-[1.75rem] border border-white/12 bg-[#0c0c10]"
+              >
+                <Image
+                  src={src}
+                  alt={`${project.title} screen ${idx + 1}`}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 20vw"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                />
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </section>
-
-      {/* Five Screen*/}
-      <section className="screen-grid px-8 md:px-20 py-5">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4 md:gap-8">
-          {project.screens.map((src, index) => (
-            <div
-              key={index}
-              className="screen-card relative aspect-[9/19] rounded-[2rem] overflow-hidden border border-white/10 bg-neutral-900"
-              style={{ transition: "transform 0.5s ease" }}
-            >
-              <Image
-                src={src}
-                alt={`Screen ${index + 1}`}
-                fill
-                className="object-cover hover:scale-110 transition-transform duration-700"
-              />
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Description */}
-      <section className="desc-section px-8 md:px-20 py-24 md:py-32 max-w-8xl text-start space-y-6">
-        {project.description.split("\n\n").map((para, index) => (
-          <EncryptedText
-            key={index}
-            text={para}
-            className="cursor-hover text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed"
-            encryptedClassName="matrix-text-scramble"
-            revealedClassName="matrix-text"
-            revealDelayMs={10}
-            flipDelayMs={20}
-          />
-        ))}
-      </section>
-
-      {/* Footer Section */}
-      <footer className="px-6 py-12 sm:px-10 md:px-16 lg:px-20 flex justify-center border-t border-white/5">
-        <Link
-          href="/"
-          className="
-      group
-      flex items-center
-      text-gray-400 hover:text-white
-      transition-colors
-      uppercase tracking-widest
-      text-sm sm:text-base md:text-xl lg:text-2xl py-7 cursor-hover
-    "
-        >
-          <span className="inline-block transition-transform group-hover:-translate-x-2 mr-2">
-            ←
-          </span>
-          Back to all projects
-        </Link>
-      </footer>
+      </div>
     </main>
   );
 }
