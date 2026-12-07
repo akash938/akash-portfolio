@@ -139,7 +139,13 @@ export default function ProjectDetailPage() {
               encryptedClassName="text-[#1d4dff] font-mono"
             />
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
+          <div
+            className={
+              project.screenAspect === "landscape"
+                ? "grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
+                : "grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5"
+            }
+          >
             {project.screens.map((src, idx) => (
               <motion.div
                 key={idx}
@@ -147,13 +153,21 @@ export default function ProjectDetailPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.6, delay: idx * 0.06 }}
-                className="relative aspect-[9/19] overflow-hidden rounded-2xl sm:rounded-[1.75rem] border border-white/12 bg-[#0c0c10]"
+                className={
+                  project.screenAspect === "landscape"
+                    ? "relative aspect-[16/10] overflow-hidden rounded-2xl sm:rounded-[1.75rem] border border-white/12 bg-[#0c0c10]"
+                    : "relative aspect-[9/19] overflow-hidden rounded-2xl sm:rounded-[1.75rem] border border-white/12 bg-[#0c0c10]"
+                }
               >
                 <Image
                   src={src}
                   alt={`${project.title} screen ${idx + 1}`}
                   fill
-                  sizes="(max-width: 768px) 50vw, 20vw"
+                  sizes={
+                    project.screenAspect === "landscape"
+                      ? "(max-width: 768px) 100vw, 50vw"
+                      : "(max-width: 768px) 50vw, 20vw"
+                  }
                   className="object-cover object-top transition-transform duration-700 hover:scale-105"
                 />
               </motion.div>

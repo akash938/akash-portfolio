@@ -12,6 +12,7 @@ export interface CaseStudy {
   deliverables: string[];
   stack: string[];
   screens: string[];
+  screenAspect?: "portrait" | "landscape";
 }
 
 export const PROFILE = {
@@ -108,7 +109,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Flutter App · Booking & PDF Engine",
     year: "2025",
     client: "Amritha Wellness Clinic",
-    coverImage: "/images/projectAmruthaAyurvedhaCover.png",
+    coverImage: "/images/amritha/cover.png",
     summary:
       "End-to-end wellness appointment system with automated PDF invoice synthesis and clinic operations.",
     description: [
@@ -133,7 +134,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "Mobile Commerce · UI / UX & Flutter",
     year: "2025",
     client: "EcoSphere Urban Mobility",
-    coverImage: "/images/BikeShopCover.png",
+    coverImage: "/images/bikeshop/cover.png",
     summary:
       "High-performance mobile bike storefront engineered from Figma into fluid 60fps Flutter interfaces.",
     description: [
@@ -158,7 +159,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: "On-Demand App · Subscriptions & Cart",
     year: "2025",
     client: "Giffy Home & Office Care",
-    coverImage: "/images/GiffyCover.png",
+    coverImage: "/images/giffy/cover.png",
     summary:
       "Instant and recurring subscription booking platform for home and office care services.",
     description: [
@@ -210,24 +211,33 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     id: "05",
     slug: "keyglass",
-    title: "KeyGlass Interface",
-    category: "Web Experience · Apple Liquid Glass",
+    title: "KeyGlass",
+    category: "Web App · Universal Keyboard & Hardware Diagnostics",
     year: "2026",
-    client: "Interactive Web Experiment",
+    client: "KeyGlass Pro · keyglass.vercel.app",
     externalUrl: "https://keyglass.vercel.app/",
-    coverImage: "/images/pearl/desk-pearl.jpg",
+    coverImage: "/images/keyglass/cover.png",
     summary:
-      "Tactile optical glass surfaces, specular highlights, and responsive Next.js interaction design.",
+      "100% client-side keyboard, mouse, and touchpad diagnostics web app with live NKRO rollover, <55ms switch chatter detection, and verified hardware certificates.",
     description: [
-      "KeyGlass explores optical translucency, refractive borders, and responsive micro-interactions inspired by modern spatial computing interfaces.",
-      "Built on Next.js and modern CSS/WebGL-inspired compositing layers to maintain crisp 60fps responsiveness across desktop and mobile browsers.",
+      "KeyGlass is a precision browser-based hardware tester built with Apple-inspired optical glass surfaces, letting users inspect 100% Full, 80% TKL, 75% Laptop, and 60% Mini keyboards with zero keylogging.",
+      "Includes a dedicated Touchpad & 5-Button Mouse Tester (LMB, RMB, MMB, M4/M5 side switches, scroll, pinch, and polling rate) plus a KeyGlass Pro Diagnostics Lab that pinpoints phantom double-clicks (<55ms chatter) and exports SHA-256 PDF + QR warranty proof.",
+      "Engineered on Next.js with instant key-lock capture, macOS/Windows legend switching, and universal device compatibility across laptop, custom mechanical, gaming, and Bluetooth peripherals.",
     ],
-    deliverables: ["Liquid Glass Shaders", "Interactive Components", "Vercel Deployment"],
+    deliverables: [
+      "UI / UX & Liquid Glass System",
+      "Real-Time Input Diagnostics",
+      "Pro Lab & Pricing Flows",
+      "Vercel Deployment",
+    ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    screenAspect: "landscape",
     screens: [
-      "/images/amritha/amritha1.jpeg",
-      "/images/bikeshop/bike1.jpeg",
-      "/images/giffy/giffy1.png",
+      "/images/keyglass/keyglass.jpg",
+      "/images/keyglass/touchpad.jpg",
+      "/images/keyglass/diagnostics.png",
+      "/images/keyglass/compatibility.jpg",
+      "/images/keyglass/plans.png",
     ],
   },
   {
@@ -256,14 +266,19 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 export const ALL_APP_SCREENS = [
   { src: "/images/badrereg/landing.jpg", label: "BADREREG · Landing" },
+  { src: "/images/keyglass/keyglass.jpg", label: "KeyGlass · Keyboard Tester" },
   { src: "/images/amritha/amritha1.jpeg", label: "Amritha · Home" },
   { src: "/images/bikeshop/bike1.jpeg", label: "EcoSphere · Store" },
+  { src: "/images/keyglass/diagnostics.png", label: "KeyGlass · Pro Lab" },
   { src: "/images/badrereg/editorial.jpg", label: "BADREREG · Editorial" },
   { src: "/images/giffy/giffy1.png", label: "Giffy · Onboarding" },
+  { src: "/images/keyglass/touchpad.jpg", label: "KeyGlass · Mouse & Pad" },
   { src: "/images/amritha/amritha2.jpeg", label: "Amritha · Booking" },
   { src: "/images/badrereg/catalog.png", label: "BADREREG · Archive" },
+  { src: "/images/keyglass/compatibility.jpg", label: "KeyGlass · Devices" },
   { src: "/images/bikeshop/bike2.jpeg", label: "EcoSphere · Specs" },
   { src: "/images/giffy/giffy2.png", label: "Giffy · Services" },
+  { src: "/images/keyglass/plans.png", label: "KeyGlass · Pro Plans" },
   { src: "/images/badrereg/favorites.png", label: "BADREREG · Favorites" },
   { src: "/images/amritha/amritha3.jpeg", label: "Amritha · Therapies" },
   { src: "/images/bikeshop/bike3.jpeg", label: "EcoSphere · Detail" },

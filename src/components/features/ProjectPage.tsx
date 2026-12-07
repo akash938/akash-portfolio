@@ -15,21 +15,21 @@ const projects = [
     slug: "visualforge",
     title: "VisualForge",
     subtitle: "Amritha",
-    image: "/images/projectAmruthaAyurvedhaCover.png",
+    image: "/images/amritha/cover.png",
   },
   {
     id: "02",
     slug: "ecosphere",
     title: "EcoSphere",
     subtitle: "Bike Shop",
-    image: "/images/BikeShopCover.png",
+    image: "/images/bikeshop/cover.png",
   },
   {
     id: "03",
     slug: "aeronode",
     title: "AeroNode",
     subtitle: "Giffy",
-    image: "/images/GiffyCover.png",
+    image: "/images/giffy/cover.png",
   },
 ];
 
