@@ -108,7 +108,7 @@ export default function ProjectDetailPage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-top"
           />
         </motion.div>
 
@@ -154,7 +154,7 @@ export default function ProjectDetailPage() {
                   alt={`${project.title} screen ${idx + 1}`}
                   fill
                   sizes="(max-width: 768px) 50vw, 20vw"
-                  className="object-cover transition-transform duration-700 hover:scale-105"
+                  className="object-cover object-top transition-transform duration-700 hover:scale-105"
                 />
               </motion.div>
             ))}

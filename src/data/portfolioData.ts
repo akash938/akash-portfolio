@@ -48,6 +48,7 @@ export const MARQUEE_ROW_ONE = [
 ];
 
 export const MARQUEE_ROW_TWO = [
+  "BADREREG FASHION",
   "AMRITHA AYURVEDA",
   "ECOSPHERE BIKES",
   "GIFFY SERVICES",
@@ -178,6 +179,36 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: "04",
+    slug: "badrereg",
+    title: "BADREREG",
+    category: "UI / UX Design · Avant-Garde Fashion Commerce",
+    year: "2026",
+    client: "BADREREG × MONOLITH · Collection 001/SS24",
+    coverImage: "/images/badrereg/cover.png",
+    summary:
+      "Brutalist luxury fast-fashion mobile commerce UI/UX exploring monochrome editorial typography, archival catalogs, and encrypted checkout flows.",
+    description: [
+      "BADREREG is a high-contrast mobile UI/UX concept for an avant-garde streetwear and luxury fashion house, built around a brutalist editorial grid and architectural monochrome photography.",
+      "The experience opens with a distraction-free landing destination ('Architect of Chaos') that hides global navigation chrome to immerse visitors directly in the Collection 001/SS24 campaign before transitioning into the 'Form Follows Friction' scroll-reveal lookbook.",
+      "Every commerce touchpoint — from the Essential Objects archive and Permanent Collection favorites to the structured 3-step Checkout Protocol (Shipping, Archival/Priority Logistics, Encrypted Payment) — was crafted with Swiss typographic discipline and tactile micro-hierarchy.",
+    ],
+    deliverables: [
+      "UI / UX Design",
+      "Editorial Art Direction",
+      "Design System",
+      "Mobile Commerce Flow",
+    ],
+    stack: ["Figma", "UI / UX", "Design Systems", "Editorial Grid", "Prototyping"],
+    screens: [
+      "/images/badrereg/landing.jpg",
+      "/images/badrereg/editorial.jpg",
+      "/images/badrereg/catalog.png",
+      "/images/badrereg/favorites.png",
+      "/images/badrereg/checkout.png",
+    ],
+  },
+  {
+    id: "05",
     slug: "keyglass",
     title: "KeyGlass Interface",
     category: "Web Experience · Apple Liquid Glass",
@@ -197,28 +228,6 @@ export const CASE_STUDIES: CaseStudy[] = [
       "/images/amritha/amritha1.jpeg",
       "/images/bikeshop/bike1.jpeg",
       "/images/giffy/giffy1.png",
-    ],
-  },
-  {
-    id: "05",
-    slug: "pearl-design-system",
-    title: "Pearl UI Kit",
-    category: "Design System · Motion & Components",
-    year: "2026",
-    client: "Internal Engineering Suite",
-    coverImage: "/images/butterflies.jpeg",
-    summary:
-      "Reusable React & Flutter component primitives built around high-contrast obsidian and pearl aesthetics.",
-    description: [
-      "A cross-platform UI foundation unifying typography scales, spring physics tokens, accessible focus rings, and modular layout primitives.",
-      "Engineered so product teams can move from wireframe to polished dark-mode production builds in days rather than weeks.",
-    ],
-    deliverables: ["Token System", "Motion Primitives", "Accessible UI"],
-    stack: ["TypeScript", "React 19", "Tailwind v4", "GSAP"],
-    screens: [
-      "/images/bikeshop/bike2.jpeg",
-      "/images/bikeshop/bike4.jpeg",
-      "/images/giffy/giffy3.png",
     ],
   },
   {
@@ -246,20 +255,20 @@ export const CASE_STUDIES: CaseStudy[] = [
 ];
 
 export const ALL_APP_SCREENS = [
+  { src: "/images/badrereg/landing.jpg", label: "BADREREG · Landing" },
   { src: "/images/amritha/amritha1.jpeg", label: "Amritha · Home" },
   { src: "/images/bikeshop/bike1.jpeg", label: "EcoSphere · Store" },
+  { src: "/images/badrereg/editorial.jpg", label: "BADREREG · Editorial" },
   { src: "/images/giffy/giffy1.png", label: "Giffy · Onboarding" },
   { src: "/images/amritha/amritha2.jpeg", label: "Amritha · Booking" },
+  { src: "/images/badrereg/catalog.png", label: "BADREREG · Archive" },
   { src: "/images/bikeshop/bike2.jpeg", label: "EcoSphere · Specs" },
   { src: "/images/giffy/giffy2.png", label: "Giffy · Services" },
+  { src: "/images/badrereg/favorites.png", label: "BADREREG · Favorites" },
   { src: "/images/amritha/amritha3.jpeg", label: "Amritha · Therapies" },
   { src: "/images/bikeshop/bike3.jpeg", label: "EcoSphere · Detail" },
+  { src: "/images/badrereg/checkout.png", label: "BADREREG · Checkout" },
   { src: "/images/giffy/giffy3.png", label: "Giffy · Plans" },
-  { src: "/images/amritha/amritha4.jpeg", label: "Amritha · Invoice" },
-  { src: "/images/bikeshop/bike4.jpeg", label: "EcoSphere · Cart" },
-  { src: "/images/giffy/giffy4.png", label: "Giffy · Schedule" },
-  { src: "/images/amritha/amritha5.jpeg", label: "Amritha · Admin" },
-  { src: "/images/bikeshop/bike5.jpeg", label: "EcoSphere · Checkout" },
 ];
 
 export const TESTIMONIALS = [

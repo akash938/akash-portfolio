@@ -131,7 +131,7 @@ export default function PearlScreenCylinderStage() {
                   fill
                   sizes="220px"
                   draggable={false}
-                  className="object-cover pointer-events-none"
+                  className="object-cover object-top pointer-events-none"
                 />
                 <div className="pointer-events-none absolute inset-0 rounded-[1.5rem] ring-1 ring-inset ring-white/25 bg-gradient-to-tr from-black/45 via-transparent to-white/12" />
               </div>
@@ -152,7 +152,7 @@ export default function PearlScreenCylinderStage() {
               alt={screen.label}
               fill
               sizes="(max-width: 640px) 192px, 224px"
-              className="object-cover"
+              className="object-cover object-top"
             />
             <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
               <span className="text-[11px] font-medium text-white/90">
