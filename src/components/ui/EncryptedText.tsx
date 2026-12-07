@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { useInView, useReducedMotion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 type EncryptedTextProps = {
@@ -16,17 +15,49 @@ type EncryptedTextProps = {
 
 const DEFAULT_CHARSET = "01011001010011010110100101100101";
 
-const buildScrambledTail = (
+// Single shared IntersectionObserver across the entire app (zero per-component observer overhead on mobile)
+type TriggerCallback = () => void;
+const observerCallbacks = new WeakMap<Element, TriggerCallback>();
+let sharedObserver: IntersectionObserver | null = null;
+
+function getSharedObserver(): IntersectionObserver | null {
+  if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
+    return null;
+  }
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const cb = observerCallbacks.get(entry.target);
+            if (cb) {
+              observerCallbacks.delete(entry.target);
+              sharedObserver?.unobserve(entry.target);
+              cb();
+            }
+          }
+        }
+      },
+      {
+        // Only trigger once the text is genuinely 16% inside the visible viewport — never before reaching the screen
+        rootMargin: "0px 0px -16% 0px",
+        threshold: 0.1,
+      }
+    );
+  }
+  return sharedObserver;
+}
+
+const buildWave = (
   text: string,
-  fromIndex: number,
-  maxScrambleWindow: number,
+  start: number,
+  end: number,
   charset: string
 ) => {
-  const end = Math.min(text.length, fromIndex + maxScrambleWindow);
   let out = "";
-  for (let i = fromIndex; i < end; i++) {
+  for (let i = start; i < end; i++) {
     const ch = text[i];
-    if (ch === " " || ch === "\n") {
+    if (ch === " " || ch === "\n" || ch === "\t") {
       out += ch;
     } else {
       out += charset[(Math.random() * charset.length) | 0];
@@ -38,78 +69,79 @@ const buildScrambledTail = (
 export const EncryptedText: React.FC<EncryptedTextProps> = ({
   text,
   className,
-  revealDelayMs = 24,
-  flipDelayMs = 36,
+  revealDelayMs = 28,
+  flipDelayMs = 46,
   charset = DEFAULT_CHARSET,
   encryptedClassName = "text-[#1d4dff]",
   revealedClassName,
 }) => {
-  const prefersReducedMotion = useReducedMotion();
   const containerRef = useRef<HTMLSpanElement | null>(null);
   const revealedRef = useRef<HTMLSpanElement | null>(null);
   const encryptedRef = useRef<HTMLSpanElement | null>(null);
-  const hasPlayedRef = useRef(false);
-
-  const isInView = useInView(containerRef, { once: true, amount: 0.2 });
+  const placeholderRef = useRef<HTMLSpanElement | null>(null);
 
   useEffect(() => {
-    if (!text || !isInView || hasPlayedRef.current) return;
-
+    const el = containerRef.current;
     const revEl = revealedRef.current;
     const encEl = encryptedRef.current;
-    if (!revEl || !encEl) return;
+    const phEl = placeholderRef.current;
+    if (!el || !revEl || !encEl || !phEl || !text) return;
 
-    if (prefersReducedMotion) {
-      revEl.style.opacity = "1";
+    const prefersReduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (prefersReduced) {
       revEl.textContent = text;
       encEl.textContent = "";
-      hasPlayedRef.current = true;
+      phEl.textContent = "";
       return;
     }
 
     let rafId = 0;
     let cancelled = false;
+    let started = false;
 
-    const startAnimation = () => {
-      if (cancelled || hasPlayedRef.current) return;
-      hasPlayedRef.current = true;
-      revEl.style.opacity = "1";
+    const runWave = () => {
+      if (cancelled || started) return;
+      started = true;
 
-      // Fast, silky duration (520ms–820ms) with smooth ease-out progression
+      const isMobile = window.innerWidth < 768;
+      // Smooth, readable duration so you always see the #1d4dff binary wave decode on screen
       const totalDurationMs = Math.max(
-        520,
-        Math.min(820, text.length * revealDelayMs)
+        760,
+        Math.min(1120, text.length * revealDelayMs)
       );
-      // Only scramble a crisp leading wave (up to 14 chars) so long paragraphs never reflow or stutter
-      const waveWindow = text.length <= 24 ? text.length : 14;
+      const waveWidth = isMobile
+        ? Math.min(text.length, 6)
+        : Math.min(text.length, 10);
+      const stepFlipMs = isMobile ? Math.max(flipDelayMs, 52) : flipDelayMs;
+
       const startTime = performance.now();
-      let lastFlip = 0;
-      let lastReveal = -1;
+      let lastUpdate = 0;
 
       const tick = (now: number) => {
         if (cancelled) return;
-        const t = Math.min(1, (now - startTime) / totalDurationMs);
-        // Smooth ease-out-quad curve
-        const eased = 1 - (1 - t) * (1 - t);
-        const reveal = Math.floor(eased * text.length);
 
-        if (reveal >= text.length) {
+        const progress = Math.min(1, (now - startTime) / totalDurationMs);
+        if (progress >= 1) {
           revEl.textContent = text;
           encEl.textContent = "";
+          phEl.textContent = "";
           return;
         }
 
-        const shouldFlip = now - lastFlip >= flipDelayMs;
-        if (reveal !== lastReveal || shouldFlip) {
+        // Throttle DOM writes on mobile & desktop to ~20-25fps for silky zero-jank scrolling
+        if (now - lastUpdate >= stepFlipMs) {
+          lastUpdate = now;
+          // Smooth ease-out-cubic progression
+          const eased = 1 - Math.pow(1 - progress, 2.2);
+          const reveal = Math.floor(eased * text.length);
+          const waveEnd = Math.min(text.length, reveal + waveWidth);
+
           revEl.textContent = text.slice(0, reveal);
-          encEl.textContent = buildScrambledTail(
-            text,
-            reveal,
-            waveWindow,
-            charset
-          );
-          lastReveal = reveal;
-          if (shouldFlip) lastFlip = now;
+          encEl.textContent = buildWave(text, reveal, waveEnd, charset);
+          phEl.textContent = text.slice(waveEnd);
         }
 
         rafId = requestAnimationFrame(tick);
@@ -118,30 +150,37 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
       rafId = requestAnimationFrame(tick);
     };
 
-    // If initial preloader is still covering the screen, wait for its single event (zero polling!)
-    if (document.getElementById("pearl-preloader")) {
-      const onPreloaderDone = () => startAnimation();
-      window.addEventListener("pearl-preloader-done", onPreloaderDone, {
-        once: true,
-      });
-      return () => {
-        cancelled = true;
-        window.removeEventListener("pearl-preloader-done", onPreloaderDone);
-        if (rafId) cancelAnimationFrame(rafId);
-      };
-    }
+    const scheduleStart = () => {
+      if (document.getElementById("pearl-preloader")) {
+        window.addEventListener("pearl-preloader-done", runWave, {
+          once: true,
+        });
+      } else {
+        runWave();
+      }
+    };
 
-    startAnimation();
+    const observer = getSharedObserver();
+    if (observer) {
+      observerCallbacks.set(el, scheduleStart);
+      observer.observe(el);
+    } else {
+      scheduleStart();
+    }
 
     return () => {
       cancelled = true;
+      window.removeEventListener("pearl-preloader-done", runWave);
+      if (observer && el) {
+        observerCallbacks.delete(el);
+        observer.unobserve(el);
+      }
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, [isInView, text, revealDelayMs, flipDelayMs, charset, prefersReducedMotion]);
+  }, [text, revealDelayMs, flipDelayMs, charset]);
 
   if (!text) return null;
 
-  // Strip font-mono from caller overrides so glyph widths stay matched and never cause line-wrap jitter
   const smoothEncryptedClass = cn(
     "text-[#1d4dff] tabular-nums",
     encryptedClassName?.replace(/\bfont-mono\b/g, "").trim()
@@ -149,18 +188,19 @@ export const EncryptedText: React.FC<EncryptedTextProps> = ({
 
   return (
     <span ref={containerRef} className={cn(className)} aria-label={text}>
-      <span
-        ref={revealedRef}
-        className={cn(revealedClassName)}
-        style={{ opacity: prefersReducedMotion ? 1 : 0 }}
-      >
-        {text}
-      </span>
+      <span ref={revealedRef} className={cn(revealedClassName)} />
       <span
         ref={encryptedRef}
         aria-hidden="true"
         className={smoothEncryptedClass}
       />
+      <span
+        ref={placeholderRef}
+        aria-hidden="true"
+        className="opacity-0 select-none pointer-events-none"
+      >
+        {text}
+      </span>
     </span>
   );
 };
