@@ -39,7 +39,7 @@ function getSharedObserver(): IntersectionObserver | null {
         }
       },
       {
-        // Only trigger once the text is genuinely 16% inside the visible viewport — never before reaching the screen
+        // Only trigger once the text is genuinely 16% inside the visible viewport, never before reaching the screen
         rootMargin: "0px 0px -16% 0px",
         threshold: 0.1,
       }

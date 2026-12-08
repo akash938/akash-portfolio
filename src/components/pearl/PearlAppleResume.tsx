@@ -200,7 +200,7 @@ export default function PearlAppleResume() {
             >
               <div className="no-print flex items-center justify-between border-b border-gray-200 bg-[#f5f5f7] px-6 py-4">
                 <span className="text-xs sm:text-sm font-semibold text-[#1d1d1f]">
-                  Akash_Nadukkandy_Resume.pdf — Apple Standard Single-Page CV
+                  Akash_Nadukkandy_Resume.pdf · Apple Standard Single-Page CV
                 </span>
                 <div className="flex items-center gap-2.5">
                   <button
@@ -229,7 +229,7 @@ export default function PearlAppleResume() {
                       {PROFILE.name}
                     </h1>
                     <p className="text-base font-medium text-[#0071e3] mt-0.5">
-                      Software Engineer — Flutter, Next.js, React &amp; UI/UX
+                      Software Engineer · Flutter, Next.js, React &amp; UI/UX
                     </p>
                   </div>
                   <div className="text-xs text-[#515154] space-y-0.5 sm:text-right">

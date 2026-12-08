@@ -229,12 +229,12 @@ export default function ContactRoute() {
 
                 {status === "sent" ? (
                   <span className="text-sm text-[#7d94ff]">
-                    Message sent — thank you!
+                    Message sent, thank you!
                   </span>
                 ) : null}
                 {status === "error" ? (
                   <span className="text-sm text-red-400">
-                    Could not send right now — please click Email above.
+                    Could not send right now. Please click Email above.
                   </span>
                 ) : null}
               </div>

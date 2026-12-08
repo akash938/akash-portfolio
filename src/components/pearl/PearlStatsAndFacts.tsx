@@ -139,7 +139,7 @@ export default function PearlStatsAndFacts() {
         return;
       }
     } catch {
-      // User cancelled native Save-As sheet — still fine, no fallback needed
+      // User cancelled native Save-As sheet; no fallback needed
       return;
     }
 
@@ -297,7 +297,7 @@ export default function PearlStatsAndFacts() {
                 </h3>
                 <p className="text-sm text-[#8a8a93] leading-relaxed">
                   <EncryptedText
-                    text="Even with auto-save enabled — clicking these keys mirrors my real MacBook habit after every clean line of code."
+                    text="Even with auto-save enabled, clicking these keys mirrors my real MacBook habit after every clean line of code."
                     encryptedClassName="text-[#1d4dff] font-mono"
                   />
                 </p>

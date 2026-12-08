@@ -87,7 +87,7 @@ export const FUN_FACTS = [
   {
     tag: "02 / REFLEX",
     title: "Cmd + S pressed compulsively",
-    detail: "Even with IDE auto-save enabled — five taps in a row is pure developer peace.",
+    detail: "Even with IDE auto-save enabled, five taps in a row is pure developer peace.",
   },
   {
     tag: "03 / RITUAL",
@@ -114,7 +114,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       "End-to-end wellness appointment system with automated PDF invoice synthesis and clinic operations.",
     description: [
       "Amritha is a comprehensive appointment-management application built for wellness centers and Ayurvedic clinics offering curated therapies, full-body treatments, and specialist consultations. Customers can browse treatments, choose preferred dates and time slots, and manage bookings effortlessly.",
-      "On the administrative side, the platform streamlines customer records, treatment pricing, and payment workflows — eliminating manual coordination errors across clinic staff.",
+      "On the administrative side, the platform streamlines customer records, treatment pricing, and payment workflows, eliminating manual coordination errors across clinic staff.",
       "Once an appointment is confirmed, Amritha automatically generates a clean, print-ready PDF invoice and receipt containing customer details, therapy breakdown, schedule, and payment summary.",
     ],
     deliverables: ["Mobile Architecture", "UI / UX Design", "PDF Invoice Engine", "Admin Workflow"],
@@ -191,7 +191,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     description: [
       "BADREREG is a high-contrast mobile UI/UX concept for an avant-garde streetwear and luxury fashion house, built around a brutalist editorial grid and architectural monochrome photography.",
       "The experience opens with a distraction-free landing destination ('Architect of Chaos') that hides global navigation chrome to immerse visitors directly in the Collection 001/SS24 campaign before transitioning into the 'Form Follows Friction' scroll-reveal lookbook.",
-      "Every commerce touchpoint — from the Essential Objects archive and Permanent Collection favorites to the structured 3-step Checkout Protocol (Shipping, Archival/Priority Logistics, Encrypted Payment) — was crafted with Swiss typographic discipline and tactile micro-hierarchy.",
+      "Every commerce touchpoint, from the Essential Objects archive and Permanent Collection favorites to the structured 3-step Checkout Protocol (Shipping, Archival/Priority Logistics, Encrypted Payment), was crafted with Swiss typographic discipline and tactile micro-hierarchy.",
     ],
     deliverables: [
       "UI / UX Design",
@@ -321,8 +321,8 @@ export const TESTIMONIALS = [
 
 export const RESUME_EXPERIENCE = [
   {
-    period: "2024 — PRESENT",
-    role: "Software Engineer — Flutter, Web & UI/UX",
+    period: "2024 - PRESENT",
+    role: "Software Engineer · Flutter, Web & UI/UX",
     company: "Independent & Product Engineering · Dubai, UAE",
     bullets: [
       "Architect, design, and deploy cross-platform iOS/Android applications in Flutter and high-performance web apps in Next.js 16 & React 19.",
@@ -332,7 +332,7 @@ export const RESUME_EXPERIENCE = [
   },
   {
     period: "FEATURED BUILD",
-    role: "Lead Mobile Engineer — Amritha Ayurveda (VisualForge)",
+    role: "Lead Mobile Engineer · Amritha Ayurveda (VisualForge)",
     company: "Healthcare & Wellness Appointment Platform",
     bullets: [
       "Delivered end-to-end patient slot booking, clinic admin management, and instant formatted PDF invoice/receipt generation.",
@@ -340,7 +340,7 @@ export const RESUME_EXPERIENCE = [
   },
   {
     period: "FEATURED BUILD",
-    role: "Mobile UI Engineer — EcoSphere & Giffy Platforms",
+    role: "Mobile UI Engineer · EcoSphere & Giffy Platforms",
     company: "Mobile E-Commerce & Subscription Applications",
     bullets: [
       "Translated multi-screen Figma systems into production Flutter apps featuring custom spec sheets, multi-service carts, and recurring plans.",
