@@ -65,7 +65,7 @@ export default function AboutRoute() {
 
               <h1 className="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.045em] leading-[1.02] sm:leading-[0.98] text-white">
                 <EncryptedText
-                  text="I'm Akash — "
+                  text="I'm Akash, "
                   encryptedClassName="text-[#1d4dff] font-mono"
                 />
                 <EncryptedText
@@ -89,7 +89,7 @@ export default function AboutRoute() {
               </p>
               <p>
                 <EncryptedText
-                  text="Specializing in Flutter, React, Next.js, and modern UI/UX craftsmanship, I love taking complex workflows — from automated PDF invoicing systems to 60fps mobile storefronts — and shaping them into clean, calm, intuitive experiences on my MacBook Air."
+                  text="Specializing in Flutter, React, Next.js, and modern UI/UX craftsmanship, I love taking complex workflows, from automated PDF invoicing systems to 60fps mobile storefronts, and shaping them into clean, calm, intuitive experiences on my MacBook Air."
                   encryptedClassName="text-[#1d4dff] font-mono"
                 />
               </p>

@@ -5,7 +5,7 @@ import PearlNavbar from "@/components/pearl/PearlNavbar";
 import PearlFooter from "@/components/pearl/PearlFooter";
 
 export const metadata: Metadata = {
-  title: "Akash Nadukkandy — Software & Mobile Engineer",
+  title: "Akash Nadukkandy | Software & Mobile Engineer",
   description:
     "Software & Mobile Engineer crafting high-contrast web platforms, Flutter apps, and Apple-grade interfaces.",
 };
